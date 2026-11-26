@@ -1,18 +1,19 @@
 # End-to-End Confirmatory Execution Runbook: `v5confirm` (`prereg-v5`)
 
-Complete, fail-fast execution guide for the **confirmatory v5 experiment (`--phase confirm`)** on a GPU session (Google Colab Pro notebook cells or RunPod `tmux` shell), running strictly from the frozen git tag **`prereg-v5`** (`8bb6ca23bdcd926e90f78f3e457327cf595aed4b`).
+Complete, fail-fast execution guide for the **confirmatory v5 experiment (`--phase confirm`)** in a **Google Colab Pro notebook on an NVIDIA A100**, running strictly from the frozen git tag **`prereg-v5`** (`8bb6ca23bdcd926e90f78f3e457327cf595aed4b`).
 
 - **Canonical short reference:** [`Experiment/RUNBOOK_v5.md`](../../../Experiment/RUNBOOK_v5.md) §6
 - **Frozen pre-registration (`prereg-v5`):** [`Docs/PREREGISTRATION_VERDICT_TRANSPLANT.md`](../../../Docs/PREREGISTRATION_VERDICT_TRANSPLANT.md)
 - **Prior dev runbook (reference only):** [`RUNBOOK_V5_DEV_LATEST.md`](RUNBOOK_V5_DEV_LATEST.md)
-- **Hardware & precision invariant (§3.4):** CUDA compute capability `>= 8.0`, usable VRAM `>= 22 GiB`, `torch.bfloat16` — **NVIDIA L4 (24 GB)**, **A100 (40/80 GB)**, or **RTX 3090/4090**. **Never use a T4 or V100** (`harness_v5.HFBackend` stops on `float16`).
+- **Repository (public):** <https://github.com/Mohammad-Zahed-Hossen/Thesis> — working folder `Causal Conflict Verbalization and Source Arbitration/`. Cell 1 clones it; no local copy or GitHub token is needed.
+- **Hardware & precision invariant (§3.4):** CUDA compute capability `>= 8.0`, usable VRAM `>= 22 GiB`, `torch.bfloat16`. This runbook uses a **Colab A100 (40 or 80 GB)** for everything, with `--batch_size 8` for both models. (The prereg also allows L4 / RTX 3090/4090, but this runbook is A100-only.) **Never use a T4 or V100** (`harness_v5.HFBackend` stops on `float16`).
 - **One GPU class & one `--batch_size` per model × regime:** All three stages (`base`, `donor`, `transplant`) of any model × regime **must** run on the exact same GPU model and `--batch_size`. The notebook wrappers below write and enforce `$OUT_DIR/gpu_lock_<block>.json` so a reconnect onto a different GPU halts immediately.
 
 ---
 
 ## Scope, Sample Sizes & Runtime Budget
 
-Timings below scale directly from the `2026-11-15/16` L4 `bfloat16` dev rerun (`1,396` confirm Math items vs. `200` dev Math items; `structured` competency parser; `--n_competent 250` confirm cap per R5):
+Timings below scale from the `2026-11-15/16` **L4** `bfloat16` dev rerun; an A100 is faster, so treat the L4 numbers as upper bounds (A100 times are estimates, not measured) (`1,396` confirm Math items vs. `200` dev Math items; `structured` competency parser; `--n_competent 250` confirm cap per R5):
 
 | Block | Model ID | Split & Role | Pool (`items`) | Stage 1 (`base`) | Stage 2 (`donor`) | Stage 3 (`tp`, `<= 250` items) | Total Est. Time (VRAM) |
 |---|---|---|---|---|---|---|---|
@@ -27,47 +28,44 @@ Timings below scale directly from the `2026-11-15/16` L4 `bfloat16` dev rerun (`
   - `preflight_v5.py --phase confirm --require_tag prereg-v5 --check_gpu`: GPU compute capability `>= 8.0`, VRAM `>= 22.0 GiB`, exact package pins from `results_v5/pip_freeze.txt`, `8/8` script hashes, clean git `HEAD == prereg-v5` (`8bb6ca23bdcd926e90f78f3e457327cf595aed4b`), and prereg §8 human-coding gate (`evaluation_v5.json` + `adjudication_v5.csv`).
   - `harness_v5.py` / `transplant_v5.py`: refuses `--limit`, non-pinned revisions/pixels, `--n_competent != 250` on Math, `--competency_parser != structured`, diagnostic-only `2B` on Math, non-`bfloat16` dtypes, or dirty/untagged git checkouts; fsyncs every batch; repairs cut-off trailing JSONL lines on resume; records append-only `invocations[]` + `resolved_model_commit` in every `.manifest.json`.
 - **What the Cell 1 helpers add on top:**
-  - Persistent output directory (`OUT_DIR` on Google Drive or RunPod Network Volume `/workspace`) paired with a clean `/content/Thesis` or `/tmp/Thesis` clone on fast local disk (no `.git` contention, `git status` stays clean).
+  - Persistent output directory (`OUT_DIR` on Google Drive) paired with a clean `/content/Thesis` clone on fast local disk (no `.git` contention, `git status` stays clean).
   - Live-streaming `run_checked(...)` that raises `RuntimeError` immediately on any unexpected non-zero exit code.
   - Exact row verification (`assert_jsonl_rows`) after `base`, `donor`, and `transplant`.
   - Per-block **GPU + batch-size lock** (`$OUT_DIR/gpu_lock_<block>.json`) to catch GPU changes across Colab reconnects.
-  - Immediate credential stripping from `.git/config` after cloning a private repo.
+  - Anonymous public clone (no tokens in the notebook, `.git/config`, or Drive).
 
 ---
 
 ## Step 0 — Pre-Launch Checklist (Local, 1 Minute)
 
 1. Confirm `prereg-v5` on GitHub points to `8bb6ca23bdcd926e90f78f3e457327cf595aed4b` (`git rev-parse HEAD 'refs/tags/prereg-v5^{commit}'`).
-2. **If `Mohammad-Zahed-Hossen/Thesis` is Private on GitHub:** generate a fine-grained **read-only (`Contents: Read-only`)** GitHub Personal Access Token (PAT) for this single repository.
-   - **Recommended on Colab:** save it in Colab **Secrets** (left sidebar key icon) as `GITHUB_PAT` and toggle notebook access ON. If you skip Colab Secrets, Cell 1 prompts via masked `getpass`.
+2. `Mohammad-Zahed-Hossen/Thesis` is **public** on GitHub, so no GitHub token is needed; Cell 1 clones it anonymously. (If the repo is ever made private, add the runner as a read-only collaborator rather than pasting a token into the notebook.)
    - *(Optional)* Save a Hugging Face token as Colab Secret `HF_TOKEN` (or env var `HF_TOKEN`) to avoid anonymous Hub rate limits.
+3. **If someone else runs this:** results land on *their* Google Drive (`MyDrive/Thesis_v5/results_v5_confirm`). They must reconnect with the **same Google account** every time (the `gpu_lock_*.json` files and partial JSONLs live there) and send back the whole folder when done.
+4. **If Cell 6 or Cell 9 stops on a gate assertion** (`edit_gate_ok` / `meets_min_items` false), that can be the pre-registered R5 stopping rule — a valid outcome, not a bug. Do **not** edit code to bypass it; send the `*.gates.json` back for review.
 
 ---
 
 ## Step 1 — Setup, `prereg-v5` Checkout, Pinned Packages & Preflight (Cells 1–3)
 
-Open a new Colab Pro notebook attached to an **L4** (for 3B or budget 7B) or **A100** (for fast 7B) runtime, or start a Jupyter/RunPod session on the target GPU.
+Open a new Colab Pro notebook and pick **Runtime → Change runtime type → A100 GPU**. Paste each cell below into its own notebook cell, in order.
 
 ### Cell 1 — Mount Persistent Storage, Clone `prereg-v5` & Define Fail-Fast Helpers
 
 ```python
-import getpass
 import json
 import os
 import subprocess
 import sys
 
-IS_COLAB = "google.colab" in sys.modules or os.path.isdir("/content")
+IS_COLAB = "google.colab" in sys.modules
+assert IS_COLAB, "This runbook is Colab-only."
 
-if IS_COLAB:
-    from google.colab import drive  # type: ignore
+from google.colab import drive  # type: ignore
 
-    drive.mount("/content/drive")
-    REPO_PARENT = "/content"
-    OUT_DIR = "/content/drive/MyDrive/Thesis_v5/results_v5_confirm"
-else:
-    REPO_PARENT = "/tmp"
-    OUT_DIR = "/workspace/results_v5_confirm" if os.path.isdir("/workspace") else os.path.expanduser("~/Thesis_v5/results_v5_confirm")
+drive.mount("/content/drive")
+REPO_PARENT = "/content"
+OUT_DIR = "/content/drive/MyDrive/Thesis_v5/results_v5_confirm"
 
 os.makedirs(OUT_DIR, exist_ok=True)
 REPO_DIR = os.path.join(REPO_PARENT, "Thesis")
@@ -89,22 +87,10 @@ if IS_COLAB and not os.environ.get("HF_TOKEN"):
         pass
 
 if not os.path.isdir(os.path.join(REPO_DIR, ".git")):
-    gh_pat = os.environ.get("GITHUB_PAT", "").strip()
-    if not gh_pat and IS_COLAB:
-        try:
-            from google.colab import userdata  # type: ignore
+    # Repo is public: plain HTTPS clone, no token needed.
+    subprocess.run(["git", "clone", PUBLIC_URL, REPO_DIR], check=True)
 
-            gh_pat = (userdata.get("GITHUB_PAT") or "").strip()
-        except Exception:
-            gh_pat = ""
-    if not gh_pat:
-        gh_pat = getpass.getpass("GitHub read-only PAT (leave blank if repo is public): ").strip()
-    clone_url = f"https://x-access-token:{gh_pat}@github.com/Mohammad-Zahed-Hossen/Thesis.git" if gh_pat else PUBLIC_URL
-    subprocess.run(["git", "clone", clone_url, REPO_DIR], check=True)
-    # Strip any embedded PAT immediately so .git/config and Drive stay secret-free
-    subprocess.run(["git", "-C", REPO_DIR, "remote", "set-url", "origin", PUBLIC_URL], check=True)
-    del gh_pat, clone_url
-
+subprocess.run(["git", "-C", REPO_DIR, "fetch", "--tags", "origin"], check=True)
 subprocess.run(["git", "-C", REPO_DIR, "checkout", TARGET_TAG], check=True)
 head_sha = subprocess.check_output(["git", "-C", REPO_DIR, "rev-parse", "HEAD"], text=True).strip()
 tag_sha = subprocess.check_output(["git", "-C", REPO_DIR, "rev-parse", f"refs/tags/{TARGET_TAG}^{{commit}}"], text=True).strip()
@@ -239,19 +225,30 @@ for pkg, expected in PINS.items():
     print(f"pkg {pkg}: installed={actual!r} | expected={expected!r}")
 
 if any(p == "torch" for p, _, _ in mismatched):
-    run_checked("pip install -q torch==2.14.1+cu130 --index-url https://download.pytorch.org/whl/cu130")
+    # Install matching torchvision/torchaudio too, or the image's old ones break against the new torch.
+    run_checked(
+        "pip install -q torch==2.14.1+cu130 torchvision==0.29.1+cu130 torchaudio==2.11.0+cu130 "
+        "--index-url https://download.pytorch.org/whl/cu130"
+    )
 other_pkgs = [f"{p}=={exp}" for p, exp, _ in mismatched if p != "torch"]
 if other_pkgs:
     run_checked("pip install -q " + " ".join(other_pkgs))
 
 run_checked("nvidia-smi")
 
-pf_raw = subprocess.check_output(
+# preflight exits 1 on failure; use run() (not check_output) so the JSON error report is always shown.
+pf_proc = subprocess.run(
     ["python", "-B", "preflight_v5.py", "--phase", "confirm", "--require_tag", "prereg-v5", "--check_gpu", "--json"],
+    capture_output=True,
     text=True,
 )
-print(pf_raw)
-pf = json.loads(pf_raw)
+print(pf_proc.stdout)
+if pf_proc.stderr:
+    print(pf_proc.stderr, file=sys.stderr)
+try:
+    pf = json.loads(pf_proc.stdout)
+except json.JSONDecodeError:
+    raise RuntimeError(f"preflight_v5.py crashed (exit={pf_proc.returncode}); see output above.")
 assert pf["ok"] is True and pf["errors"] == [], f"Confirm preflight failed: {pf['errors']}"
 assert pf["git"]["git_dirty"] is False, f"Git tree dirty: {pf['git']}"
 assert pf["git"]["prereg_tag"] == "prereg-v5", f"Bad prereg_tag: {pf['git']}"
@@ -263,12 +260,16 @@ freeze_out = subprocess.check_output(["pip", "freeze"], text=True)
 with open(os.path.join(OUT_DIR, "pip_freeze_confirm.txt"), "w", encoding="utf-8") as fh:
     fh.write(freeze_out)
 
+assert "A100" in pf["gpu"]["gpu_name"], (
+    f"This runbook expects a Colab A100, got {pf['gpu']['gpu_name']}. "
+    "Change runtime type to A100; do not start a model on another GPU."
+)
 BS_3B = 8
-BS_7B = 8 if pf["gpu"]["vram_gib"] >= 38.0 else 2
+BS_7B = 8
 print(f"\n[PREFLIGHT PASSED] GPU={pf['gpu']['gpu_name']} ({pf['gpu']['vram_gib']} GiB) | BS_3B={BS_3B} | BS_7B={BS_7B}")
 ```
 
-*(Pass criterion: prints `[PREFLIGHT PASSED]`, confirms `git_dirty: false`, `prereg_tag: "prereg-v5"`, and sets `BS_3B = 8`, `BS_7B = 2` on L4/24 GB or `8` on A100 40/80 GB.)*
+*(Pass criterion: prints `[PREFLIGHT PASSED]`, confirms `git_dirty: false`, `prereg_tag: "prereg-v5"`, confirms the GPU is an A100, and sets `BS_3B = BS_7B = 8`.)*
 
 ### Cell 3 — Automated Confirm Render Gate (`--print_example`, `3B` & `7B`)
 
@@ -315,7 +316,7 @@ print("\nALL 4 CONFIRM RENDER CHECKS PASSED AUTOMATICALLY.")
 
 ## Step 2 — Confirmatory Block 1: `Qwen/Qwen2.5-VL-3B-Instruct` on Math (Cells 4–6)
 
-Estimated L4 wall time (`BS=8`): **~1.9h (Cell 4) + ~3.0h (Cell 5) + ~4.2h (Cell 6) ≈ 9h total**.
+Measured-on-L4 upper bound (`BS=8`): **~1.9h (Cell 4) + ~3.0h (Cell 5) + ~4.2h (Cell 6) ≈ 9h total**; expect less on an A100.
 
 ### Cell 4 — Block 1 Stage 1: `3B` Math `base` (`1,396` Items → `5,584` Rows)
 
@@ -372,7 +373,9 @@ assert_jsonl_rows(os.path.join(OUT_DIR, "v5confirm_conflict_tp_qwen25.jsonl"), 1
 ## Step 3 — Confirmatory Block 2: `Qwen/Qwen2.5-VL-7B-Instruct` on Math (Cells 7–9)
 
 > [!IMPORTANT]
-> If running on an **A100 (40/80 GB)** (`BS_7B = 8`), run all three cells (`base`, `donor`, `transplant`) on A100 (**~10–12h total**). If running on an **L4 (24 GB)** (`BS_7B = 2`), run all three cells on L4 (**~31h total**, across ~2–3 Colab Pro sessions using exact resume in Step 6). Never switch GPU class between stages of `7B`.
+> Run all three 7B cells (`base`, `donor`, `transplant`) on the **same A100 size** with `BS_7B = 8` (**~10–12h total, estimated**). If Colab disconnects, resume per Step 6. Never switch GPU between stages of `7B`.
+>
+> `BS=8` for the 7B on an A100 has not been measured (dev used `BS=2` on L4, peak ~15.7 GB). If Cell 7 fails with **CUDA out of memory before any row is written** (`v5confirm_conflict_base_qwen25_7b.jsonl` missing or empty), delete `gpu_lock_conflict_qwen25_7b.json` and every `v5confirm_conflict_base_qwen25_7b.*` file in `OUT_DIR`, set `BS_7B = 4` in a new cell, and rerun Cell 7. Once rows exist, never change `BS_7B` again for the 7B.
 
 ### Cell 7 — Block 2 Stage 1: `7B` Math `base` (`1,396` Items → `5,584` Rows)
 
@@ -580,65 +583,13 @@ for line in open(os.path.join(analysis_dir, "analysis_v5.md"), encoding="utf-8")
 
 ---
 
-## Step 6 — Disconnect Recovery, RunPod `tmux` Shell Variant & Local Archival
+## Step 6 — Disconnect Recovery & Local Archival
 
-### If Colab Disconnects Mid-Run (Normal on 7B)
+### If Colab Disconnects Mid-Run
 
-1. Reconnect to the **same GPU type** (L4 or A100 — `lock_gpu_and_batch_size` catches any mismatch automatically).
+1. Reconnect to an **A100 of the same size** (40 GB vs 80 GB report different GPU names — `lock_gpu_and_batch_size` stops on any mismatch). If Colab only offers an L4/T4 right now, **wait**; do not continue a started model on another GPU.
 2. Re-run **Cell 1** and **Cell 2** (which verify `prereg-v5` + packages + strict confirm preflight).
 3. Re-run the interrupted cell (and any remaining cells). `harness_v5.py` and `transplant_v5.py` automatically skip completed keys, repair any half-written trailing JSONL line, and append the resumed run to `invocations[]`.
-
-### Pure-Bash RunPod Variant (Overnight Inside `tmux`, No Jupyter Needed)
-
-Use this when running interactively on a RunPod pod with persistent storage at `/workspace` (adjust `BS_7B=2` on 24 GB GPUs or `BS_7B=8` on 40/80 GB A100s):
-
-```bash
-tmux new -s confirm_v5
-set -euo pipefail
-
-export OUT_DIR="/workspace/results_v5_confirm"
-mkdir -p "$OUT_DIR"
-
-# 1. Clone cleanly at prereg-v5 (paste token interactively only if repo is private)
-git clone https://github.com/Mohammad-Zahed-Hossen/Thesis.git /tmp/Thesis
-cd "/tmp/Thesis/Causal Conflict Verbalization and Source Arbitration/Experiment"
-git fetch --tags origin && git checkout prereg-v5
-test "$(git rev-parse HEAD)" = "8bb6ca23bdcd926e90f78f3e457327cf595aed4b"
-test -z "$(git status --short)"
-
-# 2. Verify/install pins + strict confirm preflight + freeze log
-pip install -q transformers==5.22.1 accelerate==1.15.0 datasets==4.8.5 pillow==11.3.0 qwen-vl-utils==0.0.14
-python -B preflight_v5.py --phase confirm --require_tag prereg-v5 --check_gpu
-pip freeze > "$OUT_DIR/pip_freeze_confirm.txt"
-
-# 3. Run Block 1 (3B Math, BS=8) then Block 2 (7B Math, BS=2 on L4/3090/4090 or BS=8 on A100)
-BS_3B=8
-BS_7B=2
-for ITEM in "Qwen/Qwen2.5-VL-3B-Instruct:qwen25:$BS_3B" "Qwen/Qwen2.5-VL-7B-Instruct:qwen25_7b:$BS_7B"; do
-  IFS=: read -r MODEL TAG BS <<< "$ITEM"
-  python -B harness_v5.py --stage base  --split conflict --phase confirm --model_id "$MODEL" --batch_size "$BS" --output_dir "$OUT_DIR" --run_tag "v5confirm_conflict_base_${TAG}"
-  python -B harness_v5.py --stage donor --split conflict --phase confirm --model_id "$MODEL" --batch_size "$BS" --output_dir "$OUT_DIR" --run_tag "v5confirm_conflict_donor_${TAG}"
-  python -B transplant_v5.py --gates_only --split conflict --phase confirm --model_id "$MODEL" --batch_size "$BS" --n_competent 250 \
-    --base_file "$OUT_DIR/v5confirm_conflict_base_${TAG}.jsonl" --donor_file "$OUT_DIR/v5confirm_conflict_donor_${TAG}.jsonl" \
-    --output_dir "$OUT_DIR" --run_tag "v5confirm_conflict_tp_${TAG}"
-  python -B transplant_v5.py --split conflict --phase confirm --model_id "$MODEL" --batch_size "$BS" --n_competent 250 \
-    --base_file "$OUT_DIR/v5confirm_conflict_base_${TAG}.jsonl" --donor_file "$OUT_DIR/v5confirm_conflict_donor_${TAG}.jsonl" \
-    --output_dir "$OUT_DIR" --run_tag "v5confirm_conflict_tp_${TAG}"
-done
-
-# 4. Analysis + lme4
-python -B analyze_v5.py \
-  --runs "$OUT_DIR"/v5confirm_*_tp_*.jsonl \
-  --gates "$OUT_DIR"/v5confirm_*_tp_*.gates.json \
-  --base "$OUT_DIR"/v5confirm_*_base_*.jsonl \
-  --donor "$OUT_DIR"/v5confirm_*_donor_*.jsonl \
-  --output_dir "$OUT_DIR/analysis_confirm"
-apt-get update -qq && apt-get install -y -qq r-base
-Rscript -e 'if (!requireNamespace("lme4", quietly=TRUE)) install.packages("lme4", repos="https://cloud.r-project.org")'
-Rscript "$OUT_DIR/analysis_confirm/analyze_v5_lme4.R" "$OUT_DIR/analysis_confirm/long_v5.csv" "$OUT_DIR/analysis_confirm/lme4_out.txt"
-```
-
-*(Detach anytime with `Ctrl+B` then `D`; reattach with `tmux attach -t confirm_v5`.)*
 
 ### Bringing Outputs Back Locally
 
