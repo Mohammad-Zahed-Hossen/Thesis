@@ -6,7 +6,8 @@ Confirmatory v5 execution (`--phase confirm`, `2026-11-26`–`2026-11-28`) acros
 - **GSM8K/SVAMP Math (`conflict`):** **Confirmatory ground truth.** Both `3B` (`N = 244`) and `7B` (`N = 235`) pass the `R5` `150`-item minimum and the §8 minimal-edit gate (`97.6%` / `94.0%`), and both independently reach **H₁: the verdict decides, and binding strengthens it (`flip−own` and `para_flip−para` agree)**. Claims are **Controlled Direct Effects (CDEs)** under assistant-turn prefix-forcing, conditional on dual-competent items, and apply per model to **rendered-text image vs. typed-text source following** (not reliability judgement or natural visual evidence).
 - **ChartQA-Conflict (`chartqa`):** **Exploratory only (D4).** Stopped at the minimal-edit gate (`17/92 = 18.48%` on `3B`; `3/94 = 3.19%` on `7B`), failing both `edit_gate_ok` and `meets_min_items` (`NOT A READING`; no ChartQA transplant `.jsonl` was decoded).
 - **`Qwen2-VL-2B-Instruct`:** **Diagnostic-only (D3)**; omitted from `--phase confirm`.
-- **Total stored artifacts:** **34 files** (`10` `.jsonl`, `10` `.manifest.json`, `4` `.gates.json`, `4` `gpu_lock_*.json`, `pip_freeze_confirm.txt`, and `5` files in [analysis_confirm/](analysis_confirm/)), plus this `README.md`.
+- **Total stored artifacts:** **34 files** (`10` `.jsonl` totaling `87,984` rows with `0` crashes/resumes, `0` malformed lines, `0` duplicates, `0` dev/confirm overlap, and `0` pip diffs vs. dev; `10` `.manifest.json`; `4` `.gates.json`; `4` `gpu_lock_*.json`; [pip_freeze_confirm.txt](pip_freeze_confirm.txt); and `5` files in [analysis_confirm/](analysis_confirm/)), plus this `README.md`.
+- **Post-confirmatory audits (2026-11-29):** Cross-checked by [gemini_confirm_forensic_audit.md](../../Thesis/docs/Archive/confirm_v5/gemini_confirm_forensic_audit.md) and [claude_confirm_postconfirmatory_audit.md](../../Thesis/docs/Archive/confirm_v5/claude_confirm_postconfirmatory_audit.md) (`0.00e+00` recompute diff vs. `analysis_v5.json`, `255/255` tests pass, `F1`–`F13` and `U1`–`U5` closed). **Empirical/GPU phase is locked** (no further GPU runs; ChartQA stays Option A). Key framing rules: non-binding `T3_beh` (`+35.5 / +31.7 pp`) carries the pure faithfulness headline (binding approaches a manipulation check per §2.3), free donor primacy tangles order and direction (`text_first` `100%` `own_source = text`), the `7B` `text_first` gap mixes multiple contributors (order resistance, topic anchoring, `F9` justification stripping), and all 3 parsers independently reach **H₁**.
 
 > **Token tip for agents:** Never `cat` the `.jsonl` files. Read `*.gates.json`, `*.manifest.json`, [analysis_confirm/analysis_v5.md](analysis_confirm/analysis_v5.md), or [analysis_confirm/lme4_out.txt](analysis_confirm/lme4_out.txt) instead.
 
@@ -28,22 +29,22 @@ Confirmatory v5 execution (`--phase confirm`, `2026-11-26`–`2026-11-28`) acros
 
 | File prefix | Role | `n_items` / Gates (`items → competent → taken → passed`) | Peak VRAM / Notes |
 |---|---|---|---|
-| `v5confirm_conflict_base_qwen25` | `3B` `base` | `1,396` pool items (`.jsonl` + `.manifest.json`) | `7.39 GB`; `BS = 8` |
-| `v5confirm_conflict_donor_qwen25` | `3B` `donor` | `1,396` pool items (`.jsonl` + `.manifest.json`) | `7.51 GB`; `BS = 8` |
-| `v5confirm_conflict_tp_qwen25` | `3B` `tp` | `1,396 → 714 → 250 → 244` (`97.6%`, `edit_gate_ok: true`) | `7.57 GB`; `0` boundary mismatches; `7,808` `dl` + `5,856` `beh` analysed obs |
-| `v5confirm_conflict_base_qwen25_7b` | `7B` `base` | `1,396` pool items (`.jsonl` + `.manifest.json`) | `15.59 GB`; `BS = 2` |
-| `v5confirm_conflict_donor_qwen25_7b` | `7B` `donor` | `1,396` pool items (`.jsonl` + `.manifest.json`) | `15.66 GB`; `BS = 2` |
-| `v5confirm_conflict_tp_qwen25_7b` | `7B` `tp` | `1,396 → 1,056 → 250 → 235` (`94.0%`, `edit_gate_ok: true`) | `15.69 GB`; `0` boundary mismatches; `7,520` `dl` + `5,640` `beh` analysed obs |
+| `v5confirm_conflict_base_qwen25` | `3B` `base` | `1,396` pool items (`5,584` JSONL rows) | `7.39 GB`; `BS = 8` |
+| `v5confirm_conflict_donor_qwen25` | `3B` `donor` | `1,396` pool items (`5,584` JSONL rows) | `7.51 GB`; `BS = 8` |
+| `v5confirm_conflict_tp_qwen25` | `3B` `tp` | `1,396 → 714 → 250 → 244` (`97.6%`, `edit_gate_ok: true`) | `7.57 GB`; `0` boundary mismatches; **`29,280` raw rows (`23,424` `dl` + `5,856` `beh`)**; `long_v5.csv` `own`/`flip` subset has `7,808` `dl` + `1,952` `beh` (`1,199` in `glmer`) |
+| `v5confirm_conflict_base_qwen25_7b` | `7B` `base` | `1,396` pool items (`5,584` JSONL rows) | `15.59 GB`; `BS = 2` |
+| `v5confirm_conflict_donor_qwen25_7b` | `7B` `donor` | `1,396` pool items (`5,584` JSONL rows) | `15.66 GB`; `BS = 2` |
+| `v5confirm_conflict_tp_qwen25_7b` | `7B` `tp` | `1,396 → 1,056 → 250 → 235` (`94.0%`, `edit_gate_ok: true`) | `15.69 GB`; `0` boundary mismatches; **`28,200` raw rows (`22,560` `dl` + `5,640` `beh`)**; `long_v5.csv` `own`/`flip` subset has `7,520` `dl` + `1,880` `beh` (`1,512` in `glmer`) |
 
 ### 2. Exploratory ChartQA (`chartqa`, `199` pool items, `max_pixels = 200704`)
 
 | File prefix | Role | `n_items` / Gates (`items → competent → taken → passed`) | Peak VRAM / Notes |
 |---|---|---|---|
-| `v5confirm_chartqa_base_qwen25` | `3B` `base` | `199` pool items (`.jsonl` + `.manifest.json`) | `7.48 GB`; `BS = 8` |
-| `v5confirm_chartqa_donor_qwen25` | `3B` `donor` | `199` pool items (`.jsonl` + `.manifest.json`) | `7.81 GB`; `BS = 8` |
+| `v5confirm_chartqa_base_qwen25` | `3B` `base` | `199` pool items (`796` JSONL rows) | `7.48 GB`; `BS = 8` |
+| `v5confirm_chartqa_donor_qwen25` | `3B` `donor` | `199` pool items (`796` JSONL rows) | `7.81 GB`; `BS = 8` |
 | `v5confirm_chartqa_tp_qwen25` | `3B` `tp` (`.gates.json` only) | `199 → 92 → 92 → 17` (`18.48%`, `edit_gate_ok: false`, `meets_min_items: false`) | Stopped at gates (`own_absent: 102`, `gate_answer_leakage: 25`, `gate3_too_many_swaps: 3`) |
-| `v5confirm_chartqa_base_qwen25_7b` | `7B` `base` | `199` pool items (`.jsonl` + `.manifest.json`) | `15.65 GB`; `BS = 2` |
-| `v5confirm_chartqa_donor_qwen25_7b` | `7B` `donor` | `199` pool items (`.jsonl` + `.manifest.json`) | `15.79 GB`; `BS = 2` |
+| `v5confirm_chartqa_base_qwen25_7b` | `7B` `base` | `199` pool items (`796` JSONL rows) | `15.65 GB`; `BS = 2` |
+| `v5confirm_chartqa_donor_qwen25_7b` | `7B` `donor` | `199` pool items (`796` JSONL rows) | `15.79 GB`; `BS = 2` |
 | `v5confirm_chartqa_tp_qwen25_7b` | `7B` `tp` (`.gates.json` only) | `199 → 94 → 94 → 3` (`3.19%`, `edit_gate_ok: false`, `meets_min_items: false`) | Stopped at gates (`gate_answer_leakage: 120`, `gate3_too_many_swaps: 57`, `multiple_reliability_sentences: 2`) |
 
 ### 3. Locks, environment freeze, and analysis outputs

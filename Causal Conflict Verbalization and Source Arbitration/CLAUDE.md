@@ -23,7 +23,8 @@ The full design is in `Docs/PREREGISTRATION_VERDICT_TRANSPLANT.md`, with a quick
   - **Math (`conflict`, `structured`, `k = 1`):** Both confirmatory models (`Qwen2.5-VL-3B-Instruct`, `N = 244`, `97.6%` gate pass; `Qwen2.5-VL-7B-Instruct`, `N = 235`, `94.0%` gate pass) pass `R5` and the binding wording floor (`0` boundary mismatches) and independently reach **H₁** (*"the verdict decides, and binding strengthens it"*: `T2_beh = +51.2 pp` / `+43.6 pp`, `para_flip−para = +58.8 pp` / `+63.2 pp`, `T1_beh` DiD `+15.8 pp` / `+11.9 pp`, all `p = 0.0001`). Non-binding also reaches **H₁** (`T3_beh = +35.5 pp` / `+31.7 pp`).
   - **Exploratory ChartQA (`chartqa`, `max_pixels = 200704`):** Stopped at minimal-edit gates (`17/92 = 18.48%` on 3B, `3/94 = 3.19%` on 7B; `NOT A READING`). `Qwen2-VL-2B` is diagnostic-only (D3) and was not run.
 - **Done:** paper study notes added in `Docs/Paper/paper_explanations/` (`README.md`, `01_lanham_2023_measuring_faithfulness.md`, `02_jia_mu_2026_decorative_to_load_bearing.md`, `jia-mu-2026/`).
-- **Now:** confirmatory verification/audit, dissertation manuscript drafting, and defense preparation.
+- **Done (2026-11-29):** independent post-confirmatory forensic & scientific audits completed and cross-checked in `Thesis/docs/Archive/confirm_v5/` (`gemini_confirm_forensic_audit.md`, `claude_confirm_postconfirmatory_audit.md`; `87,984` clean JSONL rows, `0` crashes/resumes, `0.00e+00` recompute diff vs. `analysis_v5.json`, `0` dev/confirm overlap, `255/255` tests passing, `F1`–`F13`/`U1`–`U5` closed). **Empirical/GPU phase is locked — do not run more GPU jobs**; ChartQA stays **Option A**.
+- **Now:** run read-only post-hoc supplemental diagnostic tables (written outside `Experiment/results_v5_confirm/`), generate publication figures/tables (`Fig 1–6`, `Tables 1–8`), and draft dissertation chapters starting with Ch. 4 (Methods).
 
 For current status and next steps, read `Experiment/README.md` first.
 
@@ -73,8 +74,11 @@ Every v5 run and analysis must satisfy all of these. Details are in the pre-regi
 ## Claim Boundaries
 
 - Prefix-forcing identifies a **controlled direct effect** of the verdict at a fixed instruction. Never call it "mediation" or a "natural indirect effect".
+- Lead faithfulness claims with **non-binding `T3_beh` (`+35.5 / +31.7 pp`)**; treat binding (`+51.2 / +43.6 pp`) as close to a manipulation check (prereg §2.3) demonstrating amplification by explicit rules.
 - Don't claim "first" or "novel" beyond `Docs/PREREGISTRATION_VERDICT_TRANSPLANT.md` §1.1 and `Docs/Paper/THESIS_LITERATURE_KNOWLEDGE_BASE.md` (18 papers + CMC-Bench).
-- In GSM8K/SVAMP, "reliability" is ill-posed because both problems are valid; confirmatory claims are about **source following**. Reliability judgement belongs to ChartQA-Conflict (now exploratory per D4).
+- In GSM8K/SVAMP, "reliability" is ill-posed because both problems are valid; confirmatory claims are about **rendered-text vs. typed-text source following** (not visual reliability judgement or natural photographs). ChartQA-Conflict is exploratory (D4) and stays **Option A** (stopped at R5 edit gates `17/92` and `3/94`; no post-hoc GPU rerun).
+- Free donor verdicts exhibit strong **primacy** (`text_first` yields `own_source = text` on `100%` of analysed items), so order and direction are confounded; the 7B `text_first` gap (`+20.0 pp` `flip − own` vs. `+51.9 pp` `para_flip − para`) mixes order resistance, topic anchoring, and `F9` justification stripping (do not assert a single cause).
+- Never claim "7B is less faithful than 3B" or a scaling law (`N = 153` co-primary contrasts disagree in sign `−9.5 pp` vs. `+5.6 pp`, and `ρ_beh` drops because `B_beh` rises `0.506 → 0.824`).
 - Dev numbers are for tuning, never findings. v3 numbers compare two instructions, not verbalizations. See `Experiment/results_v3/README.md`.
 
 ## Verified Constants (audit of 2026-11-11)
@@ -119,7 +123,7 @@ Recomputed from `Experiment/results_v4/dev2_*.jsonl` with `score_v4.py`, or read
 │   ├── Context/         ← Historical context tracking
 │   ├── Decision_Audits/ ← Topic selection audit trail; Idea.md is current
 │   └── Parked_Proposals/← Deprecated proposal specs
-├── Thesis/              ← WHERE THESIS CHAPTERS WILL GO; docs/ holds Understanding FAQs, Compute evals, RUNBOOKs, and Archive/ (v5 dev audits in dev v5/ and 2026-11-20 coding_v5 audits); dev v1_v5.md is a 2026-11-13 snapshot
+├── Thesis/              ← WHERE THESIS CHAPTERS WILL GO; docs/ holds Understanding FAQs, Compute evals, RUNBOOKs, and Archive/ (confirm_v5/ post-confirmatory audits, dev v5/ audits, and 2026-11-20 coding_v5 audits); dev v1_v5.md is a 2026-11-13 snapshot
 ├── Archive/             ← Parked exploration domains (inactive)
 └── .agents/             ← Antigravity agent config
 ```

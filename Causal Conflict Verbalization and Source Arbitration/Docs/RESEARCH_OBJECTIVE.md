@@ -114,6 +114,7 @@ New from this audit:
 - Knowledge base: `Docs/Paper/THESIS_LITERATURE_KNOWLEDGE_BASE.md`
 - This audit: `Docs/Paper/lit-audit-2026-11-15/` (report + §7 addendum, `1,452`-row `papers.csv`, `164`-row `search_log.csv`, `47`-entry `references.bib`)
 - Confirmatory outputs & analysis (`2026-11-26`–`2026-11-28`, `prereg-v5`): `Experiment/results_v5_confirm/README.md`, `Experiment/results_v5_confirm/analysis_confirm/analysis_v5.md`, `lme4_out.txt`
+- Post-confirmatory audits (`2026-11-29`): `Thesis/docs/Archive/confirm_v5/gemini_confirm_forensic_audit.md`, `claude_confirm_postconfirmatory_audit.md` (empirical phase locked; ready for thesis writing)
 - Paper study notes: `Docs/Paper/paper_explanations/README.md`
 - Status and next steps: `Experiment/README.md`
 - Human coding & ChartQA lock (2026-11-20): `Experiment/coding_v5/evaluation_v5.json`, `adjudication_v5.csv` (prereg §8 revised, logged in §11; ChartQA `max_pixels` locked at `200704` in §3.4; audits in `Thesis/docs/Archive/`)

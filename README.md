@@ -18,7 +18,7 @@ Important/
 ├── Causal Conflict Verbalization and Source Arbitration/  ★ ACTIVE thesis workspace (start at its README.md)
 │   ├── Experiment/                                        Ground-truth code, tests, confirmatory Math outputs (results_v5_confirm/), v3/v4/v5 dev data, coding sheets
 │   ├── Docs/                                              Frozen pre-registration (`prereg-v5`), 29 local PDFs, paper_explanations/ & audits (`Docs/Paper/`), history
-│   ├── Thesis/                                            Writing guides, FAQs, runbooks, compute evals, v5 dev audits
+│   ├── Thesis/                                            Writing guides, FAQs, runbooks, compute evals, v5 dev & post-confirmatory audits (confirm_v5/)
 │   └── Archive/                                           Parked fields & superseded v3-era artifacts
 ├── Cross Modal/                                           HISTORICAL Sept 2026 snapshot (superseded by active workspace above)
 ├── Thesis_Control_Center/                                 HISTORICAL Aug 2026 topic-discovery hub & constraints
@@ -39,7 +39,7 @@ Go directly to **[Causal Conflict Verbalization and Source Arbitration/](Causal%
 | Ground-truth code, tests, confirmatory & dev results | [Experiment/README.md](Causal%20Conflict%20Verbalization%20and%20Source%20Arbitration/Experiment/README.md) · [results_v5_confirm/README.md](Causal%20Conflict%20Verbalization%20and%20Source%20Arbitration/Experiment/results_v5_confirm/README.md) · [results_v5/README.md](Causal%20Conflict%20Verbalization%20and%20Source%20Arbitration/Experiment/results_v5/README.md) |
 | Research brief & frozen pre-registration (`prereg-v5`) | [Docs/RESEARCH_OBJECTIVE.md](Causal%20Conflict%20Verbalization%20and%20Source%20Arbitration/Docs/RESEARCH_OBJECTIVE.md) · [Docs/PREREGISTRATION_VERDICT_TRANSPLANT.md](Causal%20Conflict%20Verbalization%20and%20Source%20Arbitration/Docs/PREREGISTRATION_VERDICT_TRANSPLANT.md) |
 | Literature base, study notes & audits | [Docs/README.md](Causal%20Conflict%20Verbalization%20and%20Source%20Arbitration/Docs/README.md) · [Docs/Paper/README.md](Causal%20Conflict%20Verbalization%20and%20Source%20Arbitration/Docs/Paper/README.md) · [paper_explanations/README.md](Causal%20Conflict%20Verbalization%20and%20Source%20Arbitration/Docs/Paper/paper_explanations/README.md) |
-| Thesis framing, FAQs & runbooks | [Thesis/README.md](Causal%20Conflict%20Verbalization%20and%20Source%20Arbitration/Thesis/README.md) |
+| Thesis framing, post-confirmatory audits, FAQs & runbooks | [Thesis/README.md](Causal%20Conflict%20Verbalization%20and%20Source%20Arbitration/Thesis/README.md) · [claude_confirm_postconfirmatory_audit.md](Causal%20Conflict%20Verbalization%20and%20Source%20Arbitration/Thesis/docs/Archive/confirm_v5/claude_confirm_postconfirmatory_audit.md) · [gemini_confirm_forensic_audit.md](Causal%20Conflict%20Verbalization%20and%20Source%20Arbitration/Thesis/docs/Archive/confirm_v5/gemini_confirm_forensic_audit.md) |
 
 ---
 
