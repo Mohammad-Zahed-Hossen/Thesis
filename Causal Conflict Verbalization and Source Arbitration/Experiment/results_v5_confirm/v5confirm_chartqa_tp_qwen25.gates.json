@@ -1,0 +1,50 @@
+{
+  "items": 199,
+  "competent": 92,
+  "taken": 92,
+  "no_donor": 0,
+  "passed": 17,
+  "edit_gate_pass_rate": 0.1848,
+  "edit_gate_ok": false,
+  "meets_min_items": false,
+  "jaccard_multiset_flip_min": 0.8667,
+  "jaccard_multiset_flip_mean": 0.8783,
+  "swaps_per_flip": {
+    "1": 32,
+    "2": 2
+  },
+  "swap_scope": "sentence",
+  "source_nouns_outside_swap_scope": {
+    "0": 34
+  },
+  "own_source_by_order": {
+    "image_first:report": 17,
+    "text_first:report": 15,
+    "text_first:chart": 2
+  },
+  "fail_reasons_by_order": {
+    "own_absent": 102,
+    "gate_answer_leakage": 25,
+    "gate3_too_many_swaps": 3
+  },
+  "competency_parser": "structured",
+  "passed_ids": [
+    "113",
+    "144",
+    "137",
+    "152",
+    "176",
+    "165",
+    "34",
+    "118",
+    "183",
+    "83",
+    "50",
+    "181",
+    "63",
+    "125",
+    "120",
+    "196",
+    "187"
+  ]
+}

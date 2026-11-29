@@ -1,0 +1,189 @@
+
+===== Qwen/Qwen2.5-VL-3B-Instruct math =====
+lmer: by-item slope dropped
+Linear mixed model fit by REML ['lmerMod']
+Formula: dl ~ D * B + D * O + K + (1 | item)
+   Data: subset(s, outcome == "dl")
+
+REML criterion at convergence: 17722.1
+
+Scaled residuals: 
+    Min      1Q  Median      3Q     Max 
+-5.3376 -0.5629  0.0080  0.5460  5.7933 
+
+Random effects:
+ Groups   Name        Variance Std.Dev.
+ item     (Intercept) 0.8743   0.9351  
+ Residual             0.4964   0.7045  
+Number of obs: 7808, groups:  item, 244
+
+Fixed effects:
+            Estimate Std. Error t value
+(Intercept) -0.23100    0.06039  -3.825
+D            0.16454    0.01595  10.318
+B           -0.04726    0.01595  -2.964
+O            1.29119    0.01595  80.971
+K1           0.01159    0.01381   0.839
+K2           0.02748    0.01381   1.990
+K3          -0.03641    0.01381  -2.636
+D:B          0.07018    0.03189   2.201
+D:O          0.08716    0.03189   2.733
+
+Correlation of Fixed Effects:
+    (Intr) D      B      O      K1     K2     K3     D:B   
+D    0.000                                                 
+B    0.000  0.000                                          
+O    0.000  0.000  0.000                                   
+K1   0.000  0.000  0.000  0.000                            
+K2   0.000  0.000  0.000  0.000 -0.333                     
+K3   0.000  0.000  0.000  0.000 -0.333 -0.333              
+D:B  0.000  0.000  0.000  0.000  0.000  0.000  0.000       
+D:O  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000
+Generalized linear mixed model fit by maximum likelihood (Laplace
+  Approximation) [glmerMod]
+ Family: binomial  ( logit )
+Formula: y_image ~ D * B + D * O + (1 + D | item)
+   Data: b
+Control: ctl
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+    830.9     876.7    -406.5     812.9      1190 
+
+Scaled residuals: 
+    Min      1Q  Median      3Q     Max 
+-3.2735 -0.1741 -0.0324  0.2714  5.3578 
+
+Random effects:
+ Groups Name        Variance Std.Dev. Corr 
+ item   (Intercept) 3.4835   1.8664        
+        D           0.1783   0.4222   0.36 
+Number of obs: 1199, groups:  item, 241
+
+Fixed effects:
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept)  -0.7152     0.3128  -2.287   0.0222 *  
+D             5.9422     0.6415   9.262  < 2e-16 ***
+B            -1.6999     0.3301  -5.149 2.62e-07 ***
+O            -0.3339     0.2262  -1.476   0.1399    
+D:B           3.6017     0.6628   5.434 5.51e-08 ***
+D:O           0.8303     0.4473   1.856   0.0634 .  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Correlation of Fixed Effects:
+    (Intr) D      B      O      D:B   
+D   -0.534                            
+B    0.567 -0.604                     
+O    0.129 -0.145  0.104              
+D:B -0.558  0.622 -0.659 -0.123       
+D:O -0.134  0.144 -0.126 -0.228  0.101
+
+===== Qwen/Qwen2.5-VL-7B-Instruct math =====
+Linear mixed model fit by REML ['lmerMod']
+Formula: dl ~ D * B + D * O + K + (1 + D | item)
+   Data: subset(s, outcome == "dl")
+
+REML criterion at convergence: 22552.6
+
+Scaled residuals: 
+    Min      1Q  Median      3Q     Max 
+-4.8223 -0.4684  0.0125  0.4667  4.9365 
+
+Random effects:
+ Groups   Name        Variance Std.Dev. Corr 
+ item     (Intercept) 1.8885   1.3742        
+          D           1.6497   1.2844   0.13 
+ Residual             0.9435   0.9713        
+Number of obs: 7520, groups:  item, 235
+
+Fixed effects:
+              Estimate Std. Error t value
+(Intercept) -0.0255449  0.0903421  -0.283
+D            1.1457474  0.0867282  13.211
+B            0.0354493  0.0224018   1.582
+O            0.9410219  0.0224018  42.007
+K1           0.0078369  0.0194005   0.404
+K2           0.0008686  0.0194005   0.045
+K3          -0.0532811  0.0194005  -2.746
+D:B          0.2525293  0.0448035   5.636
+D:O         -0.3545702  0.0448035  -7.914
+
+Correlation of Fixed Effects:
+    (Intr) D      B      O      K1     K2     K3     D:B   
+D    0.129                                                 
+B    0.000  0.000                                          
+O    0.000  0.000  0.000                                   
+K1   0.000  0.000  0.000  0.000                            
+K2   0.000  0.000  0.000  0.000 -0.333                     
+K3   0.000  0.000  0.000  0.000 -0.333 -0.333              
+D:B  0.000  0.000  0.000  0.000  0.000  0.000  0.000       
+D:O  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000
+Generalized linear mixed model fit by maximum likelihood (Laplace
+  Approximation) [glmerMod]
+ Family: binomial  ( logit )
+Formula: y_image ~ D * B + D * O + (1 + D | item)
+   Data: b
+Control: ctl
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+   1000.1    1048.0    -491.0     982.1      1503 
+
+Scaled residuals: 
+     Min       1Q   Median       3Q      Max 
+-19.9492  -0.3341  -0.1026   0.1093   7.5777 
+
+Random effects:
+ Groups Name        Variance Std.Dev. Corr 
+ item   (Intercept) 1.729    1.315         
+        D           3.929    1.982    0.11 
+Number of obs: 1512, groups:  item, 234
+
+Fixed effects:
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept)  -0.8217     0.2269  -3.621 0.000293 ***
+D             4.9214     0.4371  11.260  < 2e-16 ***
+B            -1.2788     0.2247  -5.691 1.26e-08 ***
+O            -4.7946     0.3878 -12.364  < 2e-16 ***
+D:B           2.1462     0.4496   4.773 1.81e-06 ***
+D:O          -2.9261     0.7774  -3.764 0.000167 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Correlation of Fixed Effects:
+    (Intr) D      B      O      D:B   
+D   -0.430                            
+B    0.414 -0.447                     
+O    0.099 -0.637  0.238              
+D:B -0.432  0.429 -0.316 -0.185       
+D:O -0.623  0.111 -0.186  0.326  0.240
+
+R version 4.6.2 (2026-10-29)
+Platform: x86_64-pc-linux-gnu
+Running under: Ubuntu 24.04.4 LTS
+
+Matrix products: default
+BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 
+LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.26.so;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: Etc/UTC
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] lme4_2.1-0   Matrix_1.7-6
+
+loaded via a namespace (and not attached):
+ [1] minqa_1.2.8      MASS_7.3-66      compiler_4.6.2   reformulas_0.4.4
+ [5] tools_4.6.2      Rcpp_1.1.2       splines_4.6.2    nlme_3.1-171    
+ [9] grid_4.6.2       nloptr_2.2.1     rbibutils_2.4.1  boot_1.3-32     
+[13] Rdpack_2.6.6     lattice_0.23-1  
