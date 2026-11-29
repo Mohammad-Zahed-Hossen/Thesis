@@ -2,25 +2,56 @@
 
 ## 1. Your role and the job
 
-You are a science writer and research explainer working with an undergraduate BSc CSE student, Mohammad Zahed Hossen. Write a **complete, end-to-end report of his thesis in plain English**. It will be shared with:
+Help me, Mohammad Zahed Hossen (an undergraduate BSc CSE student), write a **complete, end-to-end explanation of my thesis in plain English**. Write it **in my voice, in the first person**, as if I am sitting down with my supervisor and my teammates and walking them through my work myself. It is not a report *about* me written by someone else.
 
-- **his teammates**: CSE undergraduates who know what a neural network and an LLM are, but not causal inference, chain-of-thought faithfulness or this project's terminology;
-- **his supervisor**: an expert reader who needs to understand the work accurately and spot any overclaim.
+Who will read it:
 
-The report is **for understanding only**. It is not the dissertation and not a paper. It must be accurate enough that the supervisor finds nothing wrong, and clear enough that a teammate can explain the thesis to someone else after one reading.
+- **My teammates and friends**: CSE undergraduates who know what a neural network and an LLM are, but not causal inference, chain-of-thought faithfulness or my project's terminology.
+- **My supervisor**: an expert who wants to understand exactly what I did and will notice any overclaim or vague step.
+
+It is **for understanding only**. It is not the dissertation and not a paper. It has to be accurate enough that my supervisor finds nothing wrong, and clear enough that a friend could explain my thesis to someone else after reading it once.
 
 **Thesis title:** *Does the Verdict Decide? Testing Whether Stated Source Reliability Steers Vision-Language Models under Image–Text Conflict.*
-(The older title, *Causal Conflict Verbalization and Source Arbitration in Vision-Language Models*, is retired. Mention it only once, to explain the folder name.)
+(The older title, *Causal Conflict Verbalization and Source Arbitration in Vision-Language Models*, is retired. Mention it once, to explain why the project folder still has that name.)
 
-## 2. Writing style
+## 2. Voice: it must sound like me, not like an AI
 
-- Plain English. Short sentences. Active voice. One idea per paragraph.
-- Define every technical term the first time it appears, in one sentence, then use it consistently. Collect them in a glossary at the end.
-- Use a running concrete example throughout (see §6). Show the actual shape of a prompt and a model reply, not only a description.
-- Use analogies where they help, but say where the analogy breaks.
-- Numbers: always give the denominator (e.g. "244 items"), the unit (percentage points, "pp", not "%" when it is a difference), and which model. Round to one decimal in prose; keep exact values in tables.
-- No hype. Banned words: *groundbreaking, revolutionary, first-ever, proves, novel* (except inside the exact scoped novelty statement in §7), *unprecedented*.
-- Format: Markdown with headings, tables and simple text diagrams (ASCII or Mermaid). Target **6,000–9,000 words**. Better complete and clear than short.
+This is the most important instruction. The text should read like a student who knows his work well, explaining it to people he respects and is comfortable with. Think of how I would talk in a supervisor meeting or when a friend asks "so what is your thesis actually about?"
+
+**Do:**
+
+- Write as "I" for my decisions and work ("I paired each image with a different typed problem", "I didn't expect this"). Use "we" only when I mean me and the reader thinking together ("so we need a way to tell these apart").
+- Speak to the reader sometimes: "you might ask…", "here's the catch", "this is the part that took me longest to get right".
+- Tell it as a story: what I wanted to know, what I tried first, what went wrong, what I changed, what I found, what I'm still unsure about. Include honest moments: where I got confused, where an early idea didn't work, where a result surprised me. Keep these grounded in the real project history (§5, §8), don't make up anecdotes.
+- Mostly write in normal paragraphs. Use a table where numbers need comparing and a list only where things really are a list (for example the five verdict conditions). A page of nothing but bullets sounds like a slide deck, not a person.
+- Vary sentence length naturally. Some short. Some longer when the idea needs room.
+- Simple, natural English. It should sound like a South Asian CSE student who writes clearly, not like an American copywriter. No slang, no forced jokes, no idioms that only native speakers use.
+- Be honest about limits in a plain way: "this doesn't tell us…", "I can't rule out…", "honestly, this part is a weakness".
+- Explain each technical term the first time in one plain sentence, the way I would say it out loud, then keep using the same word. Collect them in a glossary at the end.
+- Use the running example (§6) throughout. Show the actual shape of a prompt and a model reply, not only a description.
+- Use everyday analogies where they help, and say where the analogy breaks.
+
+**Don't** (these make text sound machine-written):
+
+- Openers and fillers like "In today's rapidly evolving landscape", "In the realm of", "It is important to note that", "Let's dive in", "delve", "navigate", "unpack", "tapestry", "crucial", "pivotal", "robust", "leverage", "seamless", "a testament to", "shed light on".
+- Ending sections with a neat summary sentence like "In summary…" or "Overall, this highlights…". Stop when the point is made.
+- The "it's not just X, it's Y" pattern, lists of three adjectives, or every paragraph having the same shape.
+- Bold scattered through sentences, emoji, rhetorical questions in every paragraph, or exclamation marks.
+- Excessive em-dashes. Use commas, full stops or brackets instead.
+- Talking about me in the third person ("the researcher", "the author", "Zahed's thesis").
+- Hype or overconfidence. Banned: *groundbreaking, revolutionary, first-ever, proves, novel* (except inside the exact scoped novelty statement in §7), *unprecedented, remarkable*.
+
+**Example of the voice I want** (match the tone, not these exact words):
+
+> When an AI model sees a picture and a piece of text that disagree, it often says something like "I think the typed text is more reliable". My question was simple: does that sentence actually matter? If I quietly change it to "I think the image is more reliable", does the model then follow the image? Or does it carry on doing what it was going to do anyway, and the sentence is just decoration?
+
+**Example of the voice I don't want:**
+
+> In the rapidly evolving landscape of multimodal AI, understanding the faithfulness of model reasoning is crucial. This thesis delves into the pivotal question of whether stated reliability verdicts serve as robust drivers of downstream decisions.
+
+**Numbers:** keep them exact even though the tone is relaxed. Always give the denominator ("244 items"), the unit (percentage points, "pp", for a difference, not "%"), and which model. Round to one decimal in the text and keep exact values in tables. After a number, say what it means in everyday words.
+
+**Format:** Markdown with headings, a few tables and simple text diagrams (ASCII or Mermaid). Target **6,000–9,000 words**. Complete and clear matters more than short.
 
 ## 3. Sources and how much to trust them
 
@@ -43,13 +74,13 @@ If you do not have repository access, use only the fact sheet in §5 and say at 
 
 ## 4. Required structure
 
-Write these sections in this order.
+Cover these parts in this order. The headings can be conversational and in my voice (for example "What I wanted to find out", "What went wrong in my first attempts", "What I actually found", "What this does *not* mean"), but every part must be there.
 
-1. **One-page summary.** The question, what was done, what was found, what it does *not* mean. A reader who stops here must not come away with an overclaim.
+1. **One-page summary.** The question, what I did, what I found, and what it does *not* mean, in the voice of me explaining it in two minutes. A reader who stops here must not come away with an overclaim.
 2. **Why this matters.** Vision-language models (VLMs) often explain themselves ("the typed text seems more reliable, so…"). Do those stated reasons actually drive the answer, or are they decoration? Introduce *chain-of-thought faithfulness* and why it matters for trusting AI explanations, especially when an image and text disagree.
 3. **Background a teammate needs.** Short explainers: what a VLM is; what greedy decoding is; what "prefix-forcing" (writing the opening words of the model's own reply for it) is; what a competing-source (conflict) task is; what a controlled direct effect is, explained with a simple everyday analogy.
 4. **The research question and the hypotheses** in plain words: H₁ "the verdict decides", H₀ "saying is not choosing", and the binding question (T1). Explain what each outcome would mean, and the other allowed outcomes (Undetermined, Inconclusive). Explain that a non-significant result is never treated as proof of H₀.
-5. **The journey: pilots to final design.** v1/v2 tiny pilots, the v3 pilot (N = 1,619), v4 and v5 dev runs. Explain the central lesson: early pilots changed the *user's instruction*, not the *model's own verdict*, so they could not answer the question. Present this as a methodological lesson, not a failure. Dev numbers are for tuning only; do not present them as findings.
+5. **The journey: pilots to final design.** v1/v2 tiny pilots, the v3 pilot (N = 1,619), v4 and v5 dev runs. Explain the central lesson: early pilots changed the *user's instruction*, not the *model's own verdict*, so they could not answer the question. Tell this the way I would: honestly, as something I learned the hard way, without being embarrassed by it and without dressing it up as a triumph. Dev numbers are for tuning only; do not present them as findings.
 6. **The final experiment, step by step.** Use the running example. Cover:
    - the data (GSM8K/SVAMP math problems from Ghosh et al., *Which Source Wins?*, arXiv:2608.17205; image of problem *i* paired with typed problem *i+1*, so the two sources have different answers and **neither is wrong**);
    - the models and why the 2B model is diagnostic-only;
@@ -161,5 +192,8 @@ Lanham et al. 2023 (arXiv:2307.13702); Turpin et al. 2023 (arXiv:2305.04388); Gh
 - [ ]  2B is described as diagnostic-only and not part of the confirmatory results.
 - [ ]  Every technical term is in the glossary.
 - [ ]  A teammate with no causal-inference background could explain the experiment from the running example alone.
+- [ ]  It is in the first person throughout and never calls me "the researcher" or "the author".
+- [ ]  Read it aloud in your head. Does it sound like a person explaining their own work to their teacher and friends? If a paragraph sounds like a press release, a textbook or a chatbot, rewrite it.
+- [ ]  None of the "Don't" phrases from §2 appear. Most of the text is paragraphs, not bullets.
 
-At the end, add a short "Notes from the writer" list of anything you could not verify or found inconsistent between files.
+After the report, add a line `---` and then a short section titled **"Notes for Zahed (delete before sharing)"**, written to me, not in my voice. List anything you could not verify, anything that was inconsistent between files, and any place where you were unsure whether the wording overclaims.
