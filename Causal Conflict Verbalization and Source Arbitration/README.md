@@ -3,8 +3,8 @@
 *(Folder name unchanged: `Causal Conflict Verbalization and Source Arbitration`)*
 
 > **Researcher:** Mohammad Zahed Hossen (Final-Year BSc CSE, Bangladesh)
-> **Status:** v3 pilot and v4 dev done; v5 dev rerun (`2026-11-15/16`, `34,920` rows + `px501k` R8.4 comparison + `analysis_dev/` + `lme4_out.txt`) complete; double human coding complete and adjudicated (2026-11-20); 255 CPU unit tests pass; pre-registration **frozen** on `main` at tag `prereg-v5` (2026-11-20; **no confirmatory data yet**)
-> **Models:** `Qwen/Qwen2-VL-2B-Instruct` (diagnostic-only, D3), `Qwen/Qwen2.5-VL-3B-Instruct` & `Qwen/Qwen2.5-VL-7B-Instruct` (confirmatory)
+> **Status:** Pre-registration **frozen** on `main` at tag `prereg-v5` (`2026-11-20`); **confirmatory Math run complete (`2026-11-26`–`2026-11-28`, commit `d1e2e79`)** in [Experiment/results_v5_confirm/](Experiment/results_v5_confirm/README.md). Both confirmatory models (`Qwen2.5-VL-3B-Instruct`, `N = 244`; `Qwen2.5-VL-7B-Instruct`, `N = 235`) independently reach **H₁** (*"the verdict decides, and binding strengthens it"*); exploratory ChartQA-Conflict stopped at edit gates (`17/92` on 3B, `3/94` on 7B; `NOT A READING`). Prior dev reruns (`34,920` rows), double human coding (`coding_v5/`), and 255 CPU unit tests are complete; next: confirmatory audit & thesis writing.
+> **Models:** `Qwen/Qwen2.5-VL-3B-Instruct` & `Qwen/Qwen2.5-VL-7B-Instruct` (confirmatory), `Qwen/Qwen2-VL-2B-Instruct` (diagnostic-only, D3; omitted from confirm)
 > **Datasets:** `vlm-modality-research/modality-conflict-arbitration-v2` (GSM8K/SVAMP) and `vlm-modality-research/chartqa-evidence-conflict-v2` (exploratory, D4)
 
 **For current state and next steps, read [Experiment/README.md](Experiment/README.md).**
@@ -13,9 +13,16 @@
 
 When an image and a typed text support different answers, does a prefix-forced source-reliability verdict causally steer which source's answer a VLM gives (controlled direct effect)? Or does the answer follow the instruction, evidence order, or prior commitment regardless of what the verdict says?
 
-## Evidence so far
+## Evidence
 
-**Exploratory and dev-only.** Details and caveats are in [Experiment/results_v3/README.md](Experiment/results_v3/README.md), [Experiment/results_v4/README.md](Experiment/results_v4/README.md), [Experiment/results_v5/README.md](Experiment/results_v5/README.md), and [claude_v5_independent_deep_audit.md](<Thesis/docs/Archive/dev v5/claude_v5_independent_deep_audit.md>).
+### Confirmatory findings ([Experiment/results_v5_confirm/](Experiment/results_v5_confirm/README.md), frozen `prereg-v5`)
+- **GSM8K/SVAMP Math (`conflict`, `1,396` pool, `structured` parser at `k = 1`, `0` boundary mismatches):** Both confirmatory models pass `R5` (`N ≥ 150`) and the §8 edit gate (`97.6%` / `94.0%`), pass the binding wording floor (`+3.1 pp` / `1.1%` churn on 3B; `+1.7 pp` / `0.6%` churn on 7B), and independently reach **H₁** (*"the verdict decides, and binding strengthens it"*):
+  - **`Qwen/Qwen2.5-VL-3B-Instruct` (`N = 244`):** `T2_beh` (`flip − own`) = `+51.2 pp` (`90% CI [0.475, 0.549]`, Holm `p = 0.0006`, `ρ_beh = 1.012` vs. `B_beh = 0.506`), co-primary `para_flip − para` = `+58.8 pp` (`[0.549, 0.627]`), `T1_beh` DiD (bind − nonbind) = `+15.8 pp` (`p = 0.0001`). Non-binding also reaches **H₁** (`T3_beh = +35.5 pp`).
+  - **`Qwen/Qwen2.5-VL-7B-Instruct` (`N = 235`):** `T2_beh` (`flip − own`) = `+43.6 pp` (`90% CI [0.404, 0.468]`, Holm `p = 0.0006`, `ρ_beh = 0.529` vs. `B_beh = 0.824`), co-primary `para_flip − para` = `+63.2 pp` (`[0.596, 0.668]`), `T1_beh` DiD (bind − nonbind) = `+11.9 pp` (`p = 0.0001`). Non-binding also reaches **H₁** (`T3_beh = +31.7 pp`).
+  - **Claim boundaries & secondary notes:** Controlled Direct Effects (CDEs) only, conditional on dual-competent items, covering rendered-text vs. typed-text *source following* (not reliability judgement or natural visual evidence). Secondary within-generation size comparison on the `N = 153` Math confirm intersection yields `Δ_bind (7B − 3B) = −9.5 pp` (`95% CI [−0.163, −0.026]`) on `flip − own` and `+5.6 pp` (`[−0.016, +0.127]`) on `para_flip − para` (not a scaling law). Exploratory ChartQA (`confirm` pool `N = 199`, `max_pixels = 200704`) failed edit gates (`17/92 = 18.48%` on 3B; `3/94 = 3.19%` on 7B; `NOT A READING`). Full outputs in [analysis_v5.md](Experiment/results_v5_confirm/analysis_confirm/analysis_v5.md) and [lme4_out.txt](Experiment/results_v5_confirm/analysis_confirm/lme4_out.txt).
+
+### Exploratory & dev history (not confirmatory findings)
+Details and caveats are in [Experiment/results_v3/README.md](Experiment/results_v3/README.md), [Experiment/results_v4/README.md](Experiment/results_v4/README.md), [Experiment/results_v5/README.md](Experiment/results_v5/README.md), and [claude_v5_independent_deep_audit.md](<Thesis/docs/Archive/dev v5/claude_v5_independent_deep_audit.md>).
 
 - **The v3 instruction contrast is large, but doesn't test verbalization.** Answers matching the image problem fall from 35.7% to 11.8%, and answers matching the text problem rise from 4.2% to 36.1% (N = 1,600 with distinct answers). That compared two *instructions*, not two verbalizations.
 - **v4 dev (`dev2`):** On the 110 items solvable from both sources, reversing an authored verdict moved image answers by +20.9 pp under the neutral instruction and −1.8 pp under the conflict instruction.
@@ -24,14 +31,15 @@ When an image and a typed text support different answers, does a prefix-forced s
 ## Repository
 
 ```
-├── Experiment/     Code and data (ground truth); start at Experiment/README.md
-│   ├── results_v5/ v5 post-fix dev rerun (34,920 rows) + px501k + analysis_dev/ (incl. lme4_out.txt); see its README
-│   ├── results_v4/ v4 dev runs and analysis; see its README
-│   ├── results_v3/ v3 pilot, N = 1,619; see its README
-│   ├── coding_v5/  v5 double human coding (200 verdicts, 150 flips), adjudicated (adjudication_v5.csv, evaluation_v5.json)
-│   └── archive/    Superseded v3 harness, v1/v2 pilots, and results_v5_Prev_backup/ (29,880 rows)
-├── Thesis/         Writing guides, FAQs, runbooks, compute evaluations, and v5 dev & coding audits (chapters not yet drafted)
-├── Docs/           Onboarding brief (RESEARCH_OBJECTIVE.md), pre-registration (frozen at `prereg-v5`), 18-paper + CMC-Bench knowledge base / 29 local PDFs + 16 repo snapshots + 2026-11-15 audits (Docs/Paper/), and historical decision records
+├── Experiment/             Code and data (ground truth); start at Experiment/README.md
+│   ├── results_v5_confirm/ Confirmatory v5 run (prereg-v5, 2026-11-26/28) + analysis_confirm/ (incl. lme4_out.txt); see its README
+│   ├── results_v5/         v5 post-fix dev rerun (34,920 rows) + px501k + analysis_dev/ (dev only); see its README
+│   ├── results_v4/         v4 dev runs and analysis; see its README
+│   ├── results_v3/         v3 pilot, N = 1,619; see its README
+│   ├── coding_v5/          v5 double human coding (200 verdicts, 150 flips), adjudicated (adjudication_v5.csv, evaluation_v5.json)
+│   └── archive/            Superseded v3 harness, v1/v2 pilots, and results_v5_Prev_backup/ (29,880 rows)
+├── Thesis/                 Writing guides, FAQs, runbooks, compute evaluations, and v5 dev & coding audits (chapters not yet drafted)
+├── Docs/                   Onboarding brief (RESEARCH_OBJECTIVE.md), pre-registration (frozen at `prereg-v5`), Docs/Paper/ (29 local PDFs, 16 repo snapshots, paper_explanations/ study notes, audits), and historical decision records
 ├── Archive/        Parked explorations (Bengali VLM, medical imaging, multimodal agents, etc.)
 ├── CLAUDE.md       Claude directives
 ├── AGENTS.md       Instructions for other agents

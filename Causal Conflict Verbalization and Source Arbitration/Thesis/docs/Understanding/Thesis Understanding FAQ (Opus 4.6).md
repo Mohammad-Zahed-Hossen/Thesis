@@ -8,6 +8,8 @@
 
 **Updated 2026-11-14** after the v5 dev pass (run 2026-11-12) and the pre-freeze decisions D1–D5 (2026-11-13). Changed sections are marked *[Updated 2026-11-14]*. v5 numbers come from `Experiment/results_v5/` and are dev data on spent items, not findings. Line links point at the files as of 2026-11-14.
 
+**Note (2026-11-29):** Pre-registration `prereg-v5` was frozen on `2026-11-20` and confirmatory Math runs completed on `2026-11-26`–`2026-11-28` (`Qwen2.5-VL-3B` `N = 244` and `Qwen2.5-VL-7B` `N = 235` both reach **H₁**; exploratory ChartQA stopped at edit gates `17/92` and `3/94`). See [Experiment/results_v5_confirm/README.md](../../../Experiment/results_v5_confirm/README.md); the `2026-11-14` pre-freeze body below is kept intact.
+
 **Epistemic tags:** [Verified] = checked against code, data or the paper itself. [Inferred] = a conclusion drawn from verified facts. [Hypothesis] = awaiting the confirmatory run. [Unknown] = cannot be stated without new data.
 
 ---

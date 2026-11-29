@@ -22,6 +22,7 @@ Docs/Paper/
 ├── fable52-prefreeze-audit-2026-11-15.md    Fable 5.2 pre-freeze forensic audit (commit `03274b3`, F1–F13 + Upgrades 1–5)
 ├── fable52_audit_scripts/                 5 helper forensic scripts preserved from Fable 5.2 audit
 ├── related_repos/                         Source-only commit-pinned snapshots of 16 related-work GitHub repos (+ 3 read-only comparisons)
+├── paper_explanations/                    Plain-English reading notes (`01`–`02`, `jia-mu-2026/` figures, `README.md`)
 ├── <29 local arXiv / Anthology PDFs>      19 core sources + 2606.22862.pdf (see §1) + 6 audit A + 3 audit B papers (see §1b–§1c)
 └── Archive/                               Old-topic papers and peer theses — NOT cited by v5
 ```
@@ -38,6 +39,7 @@ Docs/Paper/
 | [post-v5-pdf-audit.md](post-v5-pdf-audit/post-v5-pdf-audit.md) | 2026-11-14 | **Post-v5 direct PDF audit (#15–#19 + 2 Ch. 2 leads).** Verifies downloaded PDFs #15–#19 + `2606.22862`, audits gated NeurIPS 2026 abstract (`uul4iRQSJ2`, `[PDF Not Available]`), resolves TOST/novelty checks, and stores 10 PNG table crops in `figures/`. | §0 integrity table · §1 #15–#19 autopsies · §2 Ch. 2 leads & 3 design Qs · §3 repo sync |
 | [lit-dossier-verdict-transplant.md](lit-dossier-verdict-transplant/lit-dossier-verdict-transplant.md) | 2026-11-10 | Initial evidence base (10 core + 4 discovered). Superseded as primary index by the Knowledge Base above, but retains verbatim quotes and 4 PNG crops. | §0 scope & corrections · §1 matrix · §2 mechanistic deep dive · §3 countermeasures · §4 novelty boundary · §5 reviewer objections |
 | [prereg-freeze-audit.md](prereg-freeze-audit/prereg-freeze-audit.md) | 2026-11-10 | Freeze-readiness audit of the initial pre-registration draft. Autopsies of `2610.33841`, `2610.19407`, `2609.06704`, `2608.17205`, R1–R8 resolutions, and 3 PNG crops. | §1 paper autopsies · §2 dev data · §4 missing templates · §5 replacement novelty claim |
+| [paper_explanations/](paper_explanations/README.md) | 2026-11-29 | **Plain-English researcher study notes** in reading order (`01_lanham_2023_measuring_faithfulness.md` for `2307.13702`, `02_jia_mu_2026_decorative_to_load_bearing.md` for `2609.25366`, plus `jia-mu-2026/` cropped figures), linking papers to `prereg-v5`. | Index · Paper `01` · Paper `02` |
 
 ---
 

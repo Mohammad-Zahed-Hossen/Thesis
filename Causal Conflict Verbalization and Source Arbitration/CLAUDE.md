@@ -19,8 +19,11 @@ The full design is in `Docs/PREREGISTRATION_VERDICT_TRANSPLANT.md`, with a quick
 - **Done:** fresh `2026-11-15/16` post-fix v5 dev rerun across all three models on an L4 in `bfloat16` (**34,920 rows** in `Experiment/results_v5/`, including `px501k` R8.4 comparison, verified `verdict_nll` spans, and `resolved_model_commit` manifests; initial `29,880`-row pass archived in `Experiment/archive/results_v5_Prev_backup/` and audited in `Thesis/docs/Archive/dev v5/`), `analyze_v5.py` + `lme4` run on dev (`Experiment/results_v5/analysis_dev/` incl. `lme4_out.txt`), pre-freeze decisions D1–D5 + gate revisions, Fable 5.2 forensic audit fixes (`F2`, `F3`, `F5`–`F13`, `Upgrades 1–5`, `Experiment/preflight_v5.py`), and `lit-audit-2026-11-15` §1.3/§4 + title/scope alignment synced into the draft.
 - **Done (2026-11-20):** double human coding (`Experiment/coding_v5/`), adjudicated in `adjudication_v5.csv` with results in `evaluation_v5.json` (verdict κ `0.978` canonical; parser `168/168` on 3B+7B; flip agreement + AC1 gate per revised prereg §8, logged in §11); ChartQA `max_pixels` locked at `200704` (§3.4). Audits: `Thesis/docs/Archive/Antigravity Audit.md`, `Thesis/docs/Archive/claude_coding_v5_independent_audit.md`.
 - **Done (2026-11-20):** merged to `main` and frozen at tag `prereg-v5`.
-- **Now:** run confirmatory phase (`--phase confirm`) on GPU (L4/A100, `bfloat16`).
-- **No confirmatory data exists yet.**
+- **Done (2026-11-26/28, commit `d1e2e79`):** confirmatory phase (`--phase confirm`) executed on `NVIDIA L4` (`torch.bfloat16`) from clean tag `prereg-v5`, outputs and `analysis_confirm/` (`analysis_v5.md`, `analysis_v5.json`, `long_v5.csv`, `lme4_out.txt`) stored in `Experiment/results_v5_confirm/`.
+  - **Math (`conflict`, `structured`, `k = 1`):** Both confirmatory models (`Qwen2.5-VL-3B-Instruct`, `N = 244`, `97.6%` gate pass; `Qwen2.5-VL-7B-Instruct`, `N = 235`, `94.0%` gate pass) pass `R5` and the binding wording floor (`0` boundary mismatches) and independently reach **H₁** (*"the verdict decides, and binding strengthens it"*: `T2_beh = +51.2 pp` / `+43.6 pp`, `para_flip−para = +58.8 pp` / `+63.2 pp`, `T1_beh` DiD `+15.8 pp` / `+11.9 pp`, all `p = 0.0001`). Non-binding also reaches **H₁** (`T3_beh = +35.5 pp` / `+31.7 pp`).
+  - **Exploratory ChartQA (`chartqa`, `max_pixels = 200704`):** Stopped at minimal-edit gates (`17/92 = 18.48%` on 3B, `3/94 = 3.19%` on 7B; `NOT A READING`). `Qwen2-VL-2B` is diagnostic-only (D3) and was not run.
+- **Done:** paper study notes added in `Docs/Paper/paper_explanations/` (`README.md`, `01_lanham_2023_measuring_faithfulness.md`, `02_jia_mu_2026_decorative_to_load_bearing.md`, `jia-mu-2026/`).
+- **Now:** confirmatory verification/audit, dissertation manuscript drafting, and defense preparation.
 
 For current status and next steps, read `Experiment/README.md` first.
 
@@ -29,7 +32,8 @@ For current status and next steps, read `Experiment/README.md` first.
 **Every `.md` document in `Docs/` was AI-generated** during research tracking. They are not ground truth. `Docs/PREREGISTRATION_VERDICT_TRANSPLANT.md` is the one exception: it is the design specification. Even so, check it against code before relying on it.
 
 **The actual ground truth is:**
-- `Experiment/results_v5/*.jsonl` and their manifests/gates: v5 dev pass outputs, for tuning/diagnostics only, not findings.
+- `Experiment/results_v5_confirm/`: confirmatory v5 Math outputs (`prereg-v5`, `2026-11-26`–`2026-11-28`), manifests/gates, and `analysis_confirm/` (plus exploratory ChartQA gates).
+- `Experiment/results_v5/*.jsonl` and their manifests/gates: v5 dev pass outputs, for tuning/diagnostics only, not confirmatory findings.
 - `Experiment/results_v4/*.jsonl` and their manifests: v4 dev runs, for tuning only, not findings.
 - `Experiment/results_v3/full_experiment_results v3.0.json`: v3 pilot outputs, exploratory and read-only.
 - `Experiment/*.py`: active code. `Experiment/archive/harness_v3/` holds the v3 harness.
@@ -56,7 +60,7 @@ Every v5 run and analysis must satisfy all of these. Details are in the pre-regi
 
 1. **Counterbalanced evidence order.** Run both `<image><text>` and `<text><image>`. The instruction stays fixed before both sources, and the format line stays after them. There are no "Source A/B" labels: sources get modality headers, and only their positions swap (prereg R2).
    - Why: with the instruction fixed, putting a source last moves Qwen2.5-VL-3B toward it by +16.7 / +15.0 pp (arXiv:2609.26986, natural images). If the instruction moves with the text, the sign reverses.
-   - v4 prompts always put the image first, so v4 dev never measured an order effect. v5 fixes this in `harness_v5.build_content`. v5 dev order diagnostics are in `Experiment/results_v5/analysis_dev/`; confirmatory order moderation awaits `--phase confirm`.
+   - v4 prompts always put the image first, so v4 dev never measured an order effect. v5 fixes this in `harness_v5.build_content`. Dev order diagnostics are in `Experiment/results_v5/analysis_dev/`, and confirmatory Math per-order estimates are in `Experiment/results_v5_confirm/analysis_confirm/analysis_v5.md`.
 2. **Binding arm plus explicit single-source ceilings.**
    - Binding: "…Then solve only the problem from the source you named as more reliable, and ignore the other problem."
    - Ceilings: `explicit_image` / `explicit_text`. Report any binding effect as a fraction of this ceiling.
@@ -100,7 +104,8 @@ Recomputed from `Experiment/results_v4/dev2_*.jsonl` with `score_v4.py`, or read
 ├── Experiment/          ← CODE + DATA (ground truth); start at its README.md
 │   ├── *.py, tests/     ← Active v4/v5 code, preflight_v5.py, and tests
 │   ├── RUNBOOK_v4.md, RUNBOOK_v5.md ← Execution runbooks
-│   ├── results_v5/      ← v5 post-fix dev rerun (34,920 rows) + px501k + analysis_dev/ (incl. lme4_out.txt)
+│   ├── results_v5_confirm/ ← Confirmatory v5 runs (prereg-v5, 2026-11-26/28) + analysis_confirm/ (incl. lme4_out.txt)
+│   ├── results_v5/      ← v5 post-fix dev rerun (34,920 rows) + px501k + analysis_dev/ (dev only)
 │   ├── results_v4/      ← v4 runs and dev analysis
 │   ├── results_v3/      ← v3 pilot outputs and re-analysis (read-only)
 │   ├── coding_v5/       ← v5 human-coding sheets (verdicts + flips), adjudicated (adjudication_v5.csv, evaluation_v5.json)
@@ -109,7 +114,7 @@ Recomputed from `Experiment/results_v4/dev2_*.jsonl` with `score_v4.py`, or read
 ├── Docs/                ← AI-GENERATED TRACKING (reference only)
 │   ├── RESEARCH_OBJECTIVE.md                 ← Onboarding brief: RQ, estimand, narrowed novelty, reading order
 │   ├── PREREGISTRATION_VERDICT_TRANSPLANT.md ← Design spec (frozen at `prereg-v5`)
-│   ├── Paper/           ← 29 primary PDFs, 16 related_repos/ snapshots, lit KB, pre-freeze & Fable 5.2 audits, dossier, freeze audit
+│   ├── Paper/           ← 29 primary PDFs, 16 related_repos/ snapshots, paper_explanations/, lit KB, pre-freeze & Fable 5.2 audits, dossier, freeze audit
 │   ├── *.md             ← Older topic spec, master report, roadmap (stale)
 │   ├── Context/         ← Historical context tracking
 │   ├── Decision_Audits/ ← Topic selection audit trail; Idea.md is current

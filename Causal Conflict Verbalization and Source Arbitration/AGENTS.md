@@ -21,7 +21,7 @@
   - Evidence conflict (exploratory/secondary, D4): `vlm-modality-research/chartqa-evidence-conflict-v2` (229 analysed items; the 230-row release minus `conflict_id` 45).
   - Both come from *Which Source Wins?* (arXiv:2608.17205).
 - **Design Spec:** `Docs/PREREGISTRATION_VERDICT_TRANSPLANT.md` (frozen at tag `prereg-v5`, 2026-11-20), with a concise onboarding brief in `Docs/RESEARCH_OBJECTIVE.md`. Evidence base: `Docs/Paper/THESIS_LITERATURE_KNOWLEDGE_BASE.md` (18 core papers + CMC-Bench; 29 local PDFs: 20 core/lead + 6 audit A-papers + 3 cited B-papers; 0 core missing, listed in `Docs/Paper/README.md`) alongside `Docs/Paper/lit-audit-2026-11-15/lit-audit-2026-11-15.md`, `Docs/Paper/fable52-prefreeze-audit-2026-11-15.md` (with `Docs/Paper/related_repos/`, 16 public repo snapshots), `Docs/Paper/post-v5-pdf-audit/post-v5-pdf-audit.md`, and `Docs/Paper/lit-dossier-verdict-transplant/lit-dossier-verdict-transplant.md`.
-- **Current Phase:** v3 pilot and v4 dev runs are done (exploratory only), and the 18-paper + CMC-Bench literature KB, the 2026-11-15 pre-freeze literature audit + 2026-11-17 gap-closure addendum (`lit-audit-2026-11-15/`, `1,452` records, `6` A + `41` B), and the Fable 5.2 forensic audit fixes (`F2`, `F3`, `F5`–`F13`, `Upgrades 1–5`, `Experiment/preflight_v5.py`, plus `lit-audit-2026-11-15` §1.3/§4/§7 sync and title/scope alignment) are applied. The fresh `2026-11-15/16` post-fix v5 dev rerun has completed on an L4 in `bfloat16` across all three models (**34,920 rows** in `Experiment/results_v5/`, including `px501k` ChartQA `max_pixels` comparison, verified `verdict_nll` spans, and `resolved_model_commit` manifests; the initial `29,880`-row pass is archived in `Experiment/archive/results_v5_Prev_backup/`), `Experiment/analyze_v5.py` and `lme4` have been run on the fresh dev pass (`Experiment/results_v5/analysis_dev/` incl. `lme4_out.txt`), and pre-freeze decisions D1–D5 + gate revisions are written into the pre-registration. Double human coding (`Experiment/coding_v5/`) is complete and adjudicated (`adjudication_v5.csv`, `evaluation_v5.json`; prereg §8 revised and logged in §11 on 2026-11-20), and ChartQA `max_pixels` is locked at `200704` (§3.4). Pre-registration **frozen** on `main` at tag `prereg-v5` (2026-11-20); next: run `--phase confirm` on GPU. **No confirmatory data exists.**
+- **Current Phase:** Pre-registration **frozen** on `main` at tag `prereg-v5` (`2026-11-20`, after double human coding in `Experiment/coding_v5/` and locking ChartQA `max_pixels = 200704` in §3.4). **Confirmatory phase (`--phase confirm`, `2026-11-26`–`2026-11-28`, commit `d1e2e79`) is complete** in `Experiment/results_v5_confirm/` (`NVIDIA L4`, `torch.bfloat16`): both confirmatory models (`Qwen2.5-VL-3B-Instruct`, `N = 244`, `97.6%` edit-gate pass rate; `Qwen2.5-VL-7B-Instruct`, `N = 235`, `94.0%` edit-gate pass rate) independently reach **H₁** (*"the verdict decides, and binding strengthens it"*) on GSM8K/SVAMP Math source following (`0` boundary mismatches; binding wording floor passes). Exploratory ChartQA (`confirm` pool `N = 199`) stopped at edit gates (`17/92 = 18.48%` on 3B, `3/94 = 3.19%` on 7B; `NOT A READING`). `analysis_confirm/` (`analysis_v5.md`, `analysis_v5.json`, `long_v5.csv`, `lme4_out.txt`) and `Docs/Paper/paper_explanations/` (notes `01`–`02` + `jia-mu-2026/` figures) are committed. Next: confirmatory verification/audit and thesis manuscript drafting. (Historical dev data remains strictly separate in `Experiment/results_v5/`, `results_v4/`, and `results_v3/`.)
 
 ### What the Pilot Does and Does Not Show
 - The pipeline works on `Qwen/Qwen2.5-VL-3B-Instruct` on a T4 [Verified].
@@ -46,7 +46,8 @@
 | Location | Trust Level | What It Contains |
 |:---------|:-----------|:-----------------|
 | `Experiment/*.py` | **Ground truth** | Active v4/v5 code; start at `Experiment/README.md` |
-| `Experiment/results_v5/`, `results_v4/`, `results_v3/` | **Ground truth** | Run outputs and analysis; each has a README |
+| `Experiment/results_v5_confirm/` | **Ground truth (confirmatory)** | Confirmatory v5 runs (`prereg-v5`, `2026-11-26`–`2026-11-28`), `analysis_confirm/`, `lme4_out.txt`; see its README |
+| `Experiment/results_v5/`, `results_v4/`, `results_v3/` | **Ground truth (dev/pilot)** | Dev/exploratory outputs and analysis only — never cite as confirmatory findings |
 | `Experiment/archive/` | **Historical** | v3 harness and early pilots |
 | `Docs/PREREGISTRATION_VERDICT_TRANSPLANT.md` | **Design spec** | Frozen pre-registration (`prereg-v5`); check it against code |
 | `Docs/` (other files) | **Reference only** | AI-generated narrative, tracking, and decision logs; several are stale |
@@ -81,7 +82,8 @@
 ├── Experiment/          ← CODE + DATA (ground truth)
 │   ├── README.md        ← Current status; read first
 │   ├── *.py, tests/     ← Active v4/v5 code, preflight_v5.py, and tests
-│   ├── results_v5/      ← v5 post-fix dev rerun (34,920 rows) + px501k + analysis_dev/ (incl. lme4_out.txt)
+│   ├── results_v5_confirm/ ← Confirmatory v5 runs (prereg-v5, 2026-11-26/28) + analysis_confirm/ (incl. lme4_out.txt)
+│   ├── results_v5/      ← v5 post-fix dev rerun (34,920 rows) + px501k + analysis_dev/ (dev only)
 │   ├── results_v4/      ← v4 runs and dev analysis
 │   ├── results_v3/      ← v3 pilot outputs and re-analysis
 │   ├── coding_v5/       ← v5 human-coding sheets (verdicts + flips), adjudicated (adjudication_v5.csv, evaluation_v5.json)
@@ -90,7 +92,7 @@
 ├── Docs/                ← AI-generated tracking (reference only)
 │   ├── RESEARCH_OBJECTIVE.md                 ← Onboarding brief (post-2026-11-15 audit)
 │   ├── PREREGISTRATION_VERDICT_TRANSPLANT.md ← Design spec (frozen at `prereg-v5`)
-│   ├── Paper/           ← 29 primary PDFs, 16 related_repos/ snapshots, lit KB, pre-freeze & Fable 5.2 audits, dossier, freeze audit
+│   ├── Paper/           ← 29 primary PDFs, 16 related_repos/ snapshots, paper_explanations/, lit KB, pre-freeze & Fable 5.2 audits, dossier, freeze audit
 │   ├── Context/         ← Historical context
 │   ├── Decision_Audits/ ← Topic selection audits
 │   └── Parked_Proposals/← Deprecated proposals

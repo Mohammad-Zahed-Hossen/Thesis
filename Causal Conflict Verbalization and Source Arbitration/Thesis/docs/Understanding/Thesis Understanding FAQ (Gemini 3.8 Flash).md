@@ -7,6 +7,7 @@
 > **Document Purpose:** A step-by-step conceptual reference, historical account and roadmap for the researcher, the defence committee and AI collaborators.
 > **Status:** AI-generated (originally by Gemini 3.8 Flash), then audited line by line on 2026-11-11 against the code, the raw v4 dev rows, the pre-registration and the primary papers. It is a reference aid, **not ground truth**. Code and raw outputs in [`Experiment/`](../../../Experiment/) supersede it. The audit was done by an AI session inside this project; it is not an outside review.
 > **Updated 2026-11-14** after the v5 dev pass (run 2026-11-12) and the pre-freeze decisions D1–D5 (2026-11-13). Changed passages are marked *[Updated 2026-11-14]*; the new material is in [Q4, part 6](#6-the-v5-dev-pass-and-the-pre-freeze-decisions-new-2026-11-14). v5 numbers are dev data on spent items, not findings.
+> **Note (2026-11-29):** Pre-registration `prereg-v5` was frozen on `2026-11-20` and confirmatory Math runs completed on `2026-11-26`–`2026-11-28` (`Qwen2.5-VL-3B` `N = 244` and `Qwen2.5-VL-7B` `N = 235` both reach **H₁**; exploratory ChartQA stopped at edit gates `17/92` and `3/94`; see [Experiment/results_v5_confirm/README.md](../../../Experiment/results_v5_confirm/README.md)). The `2026-11-14` pre-freeze body below is kept intact.
 > **Companion:** `Thesis Understanding FAQ (Opus 4.6).md` is the compact, citation-dense version. The two were harmonized in the same audit and share the numbers in [Q4, part 3](#3-audited-dev-numbers-shared-with-the-companion-faq).
 
 ---

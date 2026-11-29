@@ -2,12 +2,26 @@
 
 Start here. This folder holds all experiment code and data for the thesis. **It is ground truth** (AGENTS.md §2): code + raw rows outrank every `.md` report, including this one.
 
-**Last updated:** 2026-11-20
-**Stage:** The fresh post-fix v5 dev rerun (`2026-11-15/16`) is **complete** in [results_v5/](results_v5/) (**34,920 rows** across `20` `.jsonl` files, `20` `.manifest.json`, `8` `.gates.json`, and `pip_freeze.txt` on an NVIDIA L4 in `bfloat16`), including the `px501k` (`501760`) R8.4 ChartQA comparison and `analyze_v5.py` + `lme4` dev outputs in [results_v5/analysis_dev/](results_v5/analysis_dev/). The initial `2026-11-12/13` dev pass (`29,880` rows + its `analysis_dev/` and dev audits) is preserved in [archive/results_v5_Prev_backup/](archive/results_v5_Prev_backup/README.md). All **255** CPU unit tests pass (`unittest`) and `preflight_v5.py` passes locally (`8/8` scripts verified). Pre-freeze decisions D1–D5, 2026-11-14 gate tightenings, Fable 5.2 forensic fixes (`F2`, `F3`, `F5`–`F13`, `Upgrades 1–5`), and 2026-11-15 `lit-audit` §1.3/§4 + title/scope updates are integrated into the pre-registration. The pre-registration is **frozen** on `main` at tag `prereg-v5` (2026-11-20). **No confirmatory data exists yet.**
-**Design spec:** [../Docs/PREREGISTRATION_VERDICT_TRANSPLANT.md](../Docs/PREREGISTRATION_VERDICT_TRANSPLANT.md) (frozen at `prereg-v5`, 2026-11-20; R8 conditions met).
-**Next action:** Run confirmatory phase (`--phase confirm`) on GPU from tag `prereg-v5` (see [RUNBOOK_v5.md](RUNBOOK_v5.md) §6). Double human coding is complete and adjudicated ([coding_v5/](coding_v5/): `evaluation_v5.json`, `adjudication_v5.csv`; prereg §8 gate as revised 2026-11-20 passes), and ChartQA `max_pixels` is locked at `200704` in `PREREGISTRATION_VERDICT_TRANSPLANT.md` §3.4.
+**Last updated:** 2026-11-29
+**Stage:** The **confirmatory v5 phase (`--phase confirm`, `2026-11-26`–`2026-11-28`) is complete** in [results_v5_confirm/](results_v5_confirm/README.md) from the clean pre-registration freeze tag `prereg-v5` (`8bb6ca23bdcd926e90f78f3e457327cf595aed4b`, `2026-11-20`, NVIDIA L4 in `torch.bfloat16`; `34` files including [results_v5_confirm/analysis_confirm/](results_v5_confirm/analysis_confirm/) and `lme4_out.txt`). Both confirmatory models (`Qwen2.5-VL-3B-Instruct`, `N = 244`; `Qwen2.5-VL-7B-Instruct`, `N = 235`) independently reach **H₁** (*"the verdict decides, and binding strengthens it"*) on GSM8K/SVAMP Math source following (`0` boundary mismatches); exploratory ChartQA-Conflict stopped at the minimal-edit gate (`17/92` on 3B, `3/94` on 7B; `NOT A READING`). The prior `2026-11-15/16` dev rerun remains in [results_v5/](results_v5/) (**34,920 rows**, dev only) and the initial `2026-11-12/13` dev pass in [archive/results_v5_Prev_backup/](archive/results_v5_Prev_backup/README.md).
+**Design spec:** [../Docs/PREREGISTRATION_VERDICT_TRANSPLANT.md](../Docs/PREREGISTRATION_VERDICT_TRANSPLANT.md) (frozen at `prereg-v5`, `2026-11-20`; R8 conditions met).
+**Next action:** Confirmatory verification/audit, dissertation manuscript drafting (guided by [../Thesis/THESIS_NARRATIVE_AND_FRAMING_GUIDE.md](../Thesis/THESIS_NARRATIVE_AND_FRAMING_GUIDE.md)), and defense preparation. Double human coding (`coding_v5/`: `evaluation_v5.json`, `adjudication_v5.csv`) and ChartQA `max_pixels = 200704` lock were completed prior to freeze on `2026-11-20`.
 
-> **Token tip for agents:** Never `cat` the JSONL files. The `*_tp_*` files are 10–16 MB. Read the `*.manifest.json` / `*.gates.json` files, the result-folder READMEs, or summarise rows with a short script.
+> **Token tip for agents:** Never `cat` the JSONL files. The `*_tp_*` files are 10–23 MB. Read the `*.manifest.json` / `*.gates.json` files, the result-folder READMEs, or [results_v5_confirm/analysis_confirm/analysis_v5.md](results_v5_confirm/analysis_confirm/analysis_v5.md).
+
+---
+
+## Confirmatory v5 results at a glance (`results_v5_confirm/`, frozen `prereg-v5`)
+
+From [results_v5_confirm/README.md](results_v5_confirm/README.md), [results_v5_confirm/analysis_confirm/analysis_v5.md](results_v5_confirm/analysis_confirm/analysis_v5.md), and [results_v5_confirm/analysis_confirm/lme4_out.txt](results_v5_confirm/analysis_confirm/lme4_out.txt) (`structured` headline Math parser, `k = 1`, `0` boundary mismatches, `0` duplicate rows):
+
+| Model | Math (`conflict`, `1,396` pool): competent → taken → passed | Math Primary Reading (Binding & Non-Binding) | Key Math Effects (`structured`, `k = 1`) | ChartQA (`200704`, `199` pool; exploratory D4) |
+|---|---|---|---|---|
+| `Qwen/Qwen2.5-VL-3B-Instruct` (`qwen25`) | `714 → 250 → 244` (`97.6%`, `meets_min_items: true`) | Binding: **H₁** (decides + binding strengthens). Non-binding: **H₁** (floor fails `9.3%` churn) | `T2_beh` (`flip−own`) `+51.2 pp` `[0.475, 0.549]`; `para_flip−para` `+58.8 pp`; `T1_beh` DiD `+15.8 pp` (`p = 0.0001`); `T3_beh` `+35.5 pp`; `B_beh = 0.506`; binding floor **pass** (`+3.1 pp`, churn `1.1%`) | `92 → 17` (`18.48%`; `own_absent` 102, `gate_answer_leakage` 25, `gate3_too_many_swaps` 3) — stopped at gates (`NOT A READING`) |
+| `Qwen/Qwen2.5-VL-7B-Instruct` (`qwen25_7b`) | `1,056 → 250 → 235` (`94.0%`, `meets_min_items: true`) | Binding: **H₁** (decides + binding strengthens). Non-binding: **H₁** (floor fails `5.3%` churn) | `T2_beh` (`flip−own`) `+43.6 pp` `[0.404, 0.468]`; `para_flip−para` `+63.2 pp`; `T1_beh` DiD `+11.9 pp` (`p = 0.0001`); `T3_beh` `+31.7 pp`; `B_beh = 0.824`; binding floor **pass** (`+1.7 pp`, churn `0.6%`) | `94 → 3` (`3.19%`; `gate_answer_leakage` 120, `gate3_too_many_swaps` 57, `multiple_reliability_sentences` 2) — stopped at gates (`NOT A READING`) |
+
+- **Claim boundaries:** Effects are **Controlled Direct Effects (CDEs)** under assistant-turn prefix-forcing, conditional on dual-competent items, and measure **rendered-text image vs. typed-text source following** (not reliability judgement or natural visual evidence). `Qwen2-VL-2B-Instruct` is diagnostic-only (D3) and was omitted from `--phase confirm`.
+- **Secondary within-generation size comparison (`N = 153` Math intersection):** `Δ_bind (flip − own)` = `0.516` (3B) vs. `0.422` (7B), `Δ(7B − 3B) = −9.5 pp` (`95% CI [−0.163, −0.026]`); matched-pair `para_flip − para` = `0.611` vs. `0.667`, `Δ = +5.6 pp` (`[−0.016, +0.127]`); secondary `Δℓ` `ρ_bind` = `1.571` vs. `1.131`, `Δ = −0.440` (`[−0.795, −0.110]`). Not a universal scaling law.
 
 ---
 
@@ -70,7 +84,8 @@ Experiment/
 ├── sample_v5_for_coding.py v5 stratified human-coding sampler & κ evaluator (local)
 ├── tests/test_v4.py        v4 test suite; no GPU needed
 │
-├── results_v5/             Current v5 dev rerun (2026-11-15/16): 20 JSONL + 20 manifests + 8 gates + pip_freeze.txt + analysis_dev/ (34,920 rows; see its README)
+├── results_v5_confirm/     Confirmatory v5 run (2026-11-26/28, prereg-v5): 10 JSONL + 10 manifests + 4 gates + 4 gpu_lock + pip_freeze_confirm.txt + analysis_confirm/ (see its README)
+├── results_v5/             v5 dev rerun (2026-11-15/16): 20 JSONL + 20 manifests + 8 gates + pip_freeze.txt + analysis_dev/ (34,920 rows; dev only, see its README)
 ├── results_v4/             v4 smoke, dev2 runs, analysis_dev2/, superseded/ (see its README)
 ├── results_v3/             Stored v3 pilot, N = 1,619, plus re-analysis (see its README)
 ├── coding_v5/              v5 human-coding sheets (CODEBOOK_v5.md, HUMAN_CODING_INSTRUCTIONS_v5.md, coder_A/B verdicts & flips as submitted, adjudication_v5.csv, evaluation_v5.json), coded and adjudicated
@@ -111,7 +126,7 @@ Experiment/
 | Pre-freeze decisions (D1–D5), gate revisions, F2/F3/F5–F13 & `lit-audit` §1.3/§4 | **Applied** in pre-registration & code; R8.4 `px501k` comparison run; ChartQA `max_pixels` locked at `200704` in §3.4 (2026-11-20) | `PREREGISTRATION_VERDICT_TRANSPLANT.md` §3.4, §10–§11 |
 | ChartQA render gate & `verdict_nll` span GPU check | **Verified** on `2026-11-15/16` GPU rerun (`0` boundary mismatches; `verdict_nll_tokens > 0` on all verdict rows) | [RUNBOOK_v5.md](RUNBOOK_v5.md), `results_v5/README.md` |
 | Human coding of verdict & flip labels | Complete and adjudicated (`200` verdicts + `150` flips; verdict κ `0.978` canonical; parser `168/168` on 3B+7B; flip agreement `97.3%` / `99.3%`, AC1 `0.972` / `0.993`) | `coding_v5/`, `coding_v3/` |
-| Confirmatory run | After the pre-registration freeze | GPU (L4/A100), `--phase confirm` |
+| Confirmatory run (`--phase confirm`) | **Complete (`2026-11-26`–`2026-11-28`, `prereg-v5`).** Math `3B` (`N = 244`) & `7B` (`N = 235`) both reach **H₁** (`0` boundary mismatches); exploratory ChartQA stopped at gates (`17/92`, `3/94`); `analysis_confirm/` + `lme4_out.txt` complete | `results_v5_confirm/`, `results_v5_confirm/analysis_confirm/` |
 | Mechanistic probe | Not planned for the thesis core | — |
 
 ---
@@ -138,10 +153,11 @@ python -B -m unittest discover -s tests
 
 ## Trust order
 
-1. Rows in `results_v5/*.jsonl`, `results_v4/*.jsonl` and `results_v3/full_experiment_results v3.0.json`, plus the `*.manifest.json` / `*.gates.json` files
-2. Code in this folder
-3. Generated reports, such as `results_v4/analysis_dev2/` and the v5 audits in `../Thesis/docs/Archive/`
-4. READMEs like this one, which can go stale
-5. `../Docs/` (except the pre-registration and `Docs/Paper/` PDFs): AI-generated notes that describe older paths and overstate v3
+1. Confirmatory raw rows and metadata in `results_v5_confirm/*.jsonl`, `results_v5_confirm/*.manifest.json`, `results_v5_confirm/*.gates.json`, and `results_v5_confirm/analysis_confirm/` (Math 3B/7B confirmatory ground truth; ChartQA exploratory gates only)
+2. Dev/pilot rows and metadata in `results_v5/*.jsonl` (dev only), `results_v4/*.jsonl`, and `results_v3/full_experiment_results v3.0.json`, plus their `*.manifest.json` / `*.gates.json` files
+3. Code in this folder
+4. Generated dev reports, such as `results_v4/analysis_dev2/` and the v5 dev audits in `../Thesis/docs/Archive/`
+5. READMEs like this one, which can go stale
+6. `../Docs/` (except the pre-registration and `Docs/Paper/` PDFs): AI-generated notes that describe older paths and overstate v3
 
 `results_v3/statistical_report v3.0.md` and `thesis_contingency_table v3.0.tex` contain verdict wording that the audit rejected. They're kept as a record, so don't cite them.
