@@ -174,7 +174,7 @@ Dev numbers go into the freeze record. They are not findings, and they don't cha
 
 ## 6. Confirmatory phase (frozen at `prereg-v5`, 2026-11-20)
 
-> **Execution status (2026-11-26–2026-11-28):** Complete on `NVIDIA L4` (`torch.bfloat16`) from clean tag `prereg-v5` (`8bb6ca23`). Math `3B` (`N = 244`) and `7B` (`N = 235`) both reach **H₁**; exploratory ChartQA stopped at minimal-edit gates (`17/92`, `3/94`). Outputs and `analysis_confirm/` live in [results_v5_confirm/](results_v5_confirm/README.md).
+> **Execution status (2026-11-26–2026-11-29): COMPLETE & LOCKED — Do NOT re-run.** Executed on `NVIDIA L4` (`22.03 GiB`, `torch.bfloat16`, `BS = 8` for 3B, `BS = 2` for 7B) from clean tag `prereg-v5` (`8bb6ca23`). Math `3B` (`N = 244`) and `7B` (`N = 235`) both reach **H₁** across all three parsers (`T3_beh = +35.5 / +31.7 pp`); exploratory ChartQA stopped at R5 edit gates (`17/92`, `3/94`; Option A). Outputs (`87,984` clean JSONL rows) live in [results_v5_confirm/](results_v5_confirm/README.md) and passed both cross-checked post-confirmatory audits in [../Thesis/docs/Archive/confirm_v5/](../Thesis/docs/Archive/confirm_v5/).
 
 1. Clone the repository on the GPU machine, check out the clean commit tagged `prereg-v5` (`git checkout prereg-v5`), and verify before every GPU command:
    ```bash

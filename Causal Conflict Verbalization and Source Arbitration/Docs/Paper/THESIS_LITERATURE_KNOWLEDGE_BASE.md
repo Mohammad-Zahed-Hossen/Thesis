@@ -1,6 +1,6 @@
 # Complete Thesis Literature Report & Knowledge Base (18 Papers + CMC-Bench)
 
-**Last updated:** 2026-11-14 (pre-freeze status in §5–§6 synced 2026-11-20)
+**Last updated:** 2026-11-14 (status in §5 synced 2026-11-29 after `confirm_v5` completion & audits)
 **Purpose:** Complete, evidence-grounded literature dossier for all future thesis design, statistical, and dissertation-writing decisions. Every AI agent working on this thesis should consult this file alongside [PREREGISTRATION_VERDICT_TRANSPLANT.md](../PREREGISTRATION_VERDICT_TRANSPLANT.md) and [Experiment/README.md](../../Experiment/README.md).
 **Sources merged:**
 1. Local primary-PDF audits: [lit-dossier-verdict-transplant.md](lit-dossier-verdict-transplant/lit-dossier-verdict-transplant.md) & [prereg-freeze-audit.md](prereg-freeze-audit/prereg-freeze-audit.md) (2026-11-10)
@@ -251,7 +251,8 @@
 1. **[Done 2026-11-20] Human Coding (`Experiment/coding_v5/`):** Double-coded `200` verdict rows + `150` flip rows, adjudicated in `adjudication_v5.csv` with results in `evaluation_v5.json` (canonical verdict κ = `0.978`, parser `168/168` on 3B+7B and `199/200` overall; flip agreement `97.3%` / `99.3%`, AC1 `0.972` / `0.993`; prereg §8 revised and logged in §11).
 2. **[Done 2026-11-15/16 & locked 2026-11-20] ChartQA `max_pixels` & GPU Checks (`Experiment/results_v5/`):** Completed fresh `34,920`-row L4 `bfloat16` rerun + R8.4 `px501k` (`501760`) comparison (`0` `boundary_mismatch`, `verdict_nll_tokens > 0` on all verdict rows) and locked ChartQA `max_pixels` at `200704` in `PREREGISTRATION_VERDICT_TRANSPLANT.md` §3.4 and `harness_v5.CONFIRM_MAX_PIXELS`.
 3. **[Done 2026-11-20] Sync Pre-Registration Before Freeze:** §1.1, §3.4, §4, §8, §10–§11, Fable 5.2 fixes (`F2`, `F3`, `F5`–`F13`, `Upgrades 1–5`), and `lit-audit-2026-11-15` gap-closure sync (`1,452` records) are integrated (`255` CPU tests pass; `preflight_v5.py --phase confirm --allow_untagged` passes).
-4. **[Frozen 2026-11-20 at `prereg-v5`]** Merged to `main` and tagged `prereg-v5`; next: run `--phase confirm` on GPU.
+4. **[Frozen 2026-11-20 at `prereg-v5`]** Merged to `main` and tagged `prereg-v5` (`8bb6ca23bdcd926e90f78f3e457327cf595aed4b`).
+5. **[Complete & Audited 2026-11-26–2026-11-29] Confirmatory Phase ([../../Experiment/results_v5_confirm/](../../Experiment/results_v5_confirm/README.md)):** Executed from `prereg-v5` on `NVIDIA L4` (`bfloat16`, `87,984` clean JSONL rows, `0` crashes/resumes, `0` boundary mismatches). Both confirmatory models (`Qwen2.5-VL-3B-Instruct`, `N = 244`; `Qwen2.5-VL-7B-Instruct`, `N = 235`) independently reach **H₁** across all three parsers (`T3_beh = +35.5 / +31.7 pp`; binding `T2_beh = +51.2 / +43.6 pp`), while exploratory ChartQA-Conflict stopped cleanly at R5 edit gates (`17/92`, `3/94`; Option A). Both cross-checked post-confirmatory audits in [../../Thesis/docs/Archive/confirm_v5/](../../Thesis/docs/Archive/confirm_v5/) verified `0.00` recompute diff and locked the empirical/GPU phase for thesis writing.
 
 ---
 

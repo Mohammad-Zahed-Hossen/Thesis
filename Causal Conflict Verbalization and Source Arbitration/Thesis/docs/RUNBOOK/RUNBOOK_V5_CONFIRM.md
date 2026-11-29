@@ -1,5 +1,9 @@
 # End-to-End Confirmatory Execution Runbook: `v5confirm` (`prereg-v5`)
 
+> **Execution Status (`2026-11-29`): COMPLETE & LOCKED — Do NOT re-run.**
+> Actual confirmatory execution ran `2026-11-26`–`2026-11-28` from clean freeze tag `prereg-v5` (`8bb6ca23bdcd926e90f78f3e457327cf595aed4b`) on **`NVIDIA L4` (`22.03 GiB`, `torch.bfloat16`, `BS = 8` for `3B`, `BS = 2` for `7B`)**, which complies 100% with frozen [PREREGISTRATION_VERDICT_TRANSPLANT.md](../../../Docs/PREREGISTRATION_VERDICT_TRANSPLANT.md) §3.4 and [Experiment/RUNBOOK_v5.md](../../../Experiment/RUNBOOK_v5.md) (`0` GPU or batch-size drift across `gpu_lock_*.json`). *(This Colab guide was narrowed to A100-only `BS = 8` in commit `3066d8c`.)*
+> Results (`87,984` clean JSONL rows across `10` files; Math `3B` `N = 244` & `7B` `N = 235` both reach **H₁**; exploratory ChartQA stopped at R5 edit gates `17/92`, `3/94`) live in [../../../Experiment/results_v5_confirm/README.md](../../../Experiment/results_v5_confirm/README.md) and passed both cross-checked post-confirmatory audits in [../Archive/confirm_v5/](../Archive/confirm_v5/) (`0` crashes/resumes, `0.00` recompute diff).
+
 Complete, fail-fast execution guide for the **confirmatory v5 experiment (`--phase confirm`)** in a **Google Colab Pro notebook on an NVIDIA A100**, running strictly from the frozen git tag **`prereg-v5`** (`8bb6ca23bdcd926e90f78f3e457327cf595aed4b`).
 
 - **Canonical short reference:** [`Experiment/RUNBOOK_v5.md`](../../../Experiment/RUNBOOK_v5.md) §6

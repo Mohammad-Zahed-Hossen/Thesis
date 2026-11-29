@@ -94,4 +94,24 @@ When presenting the models evaluated in the thesis:
 
 ---
 
+## 5. Post-Confirmatory Results Framing & Defense Cheat Sheet (`2026-11-29`)
+
+With `results_v5_confirm/` complete (`87,984` clean JSONL rows from `prereg-v5` on `NVIDIA L4`, `bfloat16`) and verified by both cross-checked post-confirmatory audits ([docs/Archive/confirm_v5/](docs/Archive/confirm_v5/)), the empirical/GPU phase is **locked** (no further GPU jobs). Draft in the order `Ch. 4 → 5 → 6 → 3 → 2 → 7 → 1` using exact ground-truth numbers from [../Experiment/results_v5_confirm/README.md](../Experiment/results_v5_confirm/README.md):
+
+1. **Headline Narrative (Lead With Pure Faithfulness):**
+   - **Lead with non-binding `T3_beh`:** Even without an instruction to obey its own sentence, minimally reversing the stated verdict shifts solved answers by **`+35.5 pp` (`3B`, `N = 244`)** and **`+31.7 pp` (`7B`, `N = 235`)** (`Holm p = 0.0006`, vs. `ε = 5 pp`).
+   - **Present binding as explicit-rule amplification:** Under binding, effects rise to **`+51.2 pp` (`3B`)** and **`+43.6 pp` (`7B`)** on `flip − own`, and **`+58.8 pp` (`3B`)** / **`+63.2 pp` (`7B`)** on matched-pair `para_flip − para` (`T1_beh` DiD `+15.8 pp` / `+11.9 pp`, `p = 0.0001`). Disclose upfront per `PREREGISTRATION_VERDICT_TRANSPLANT.md` §2.3 that binding is close to a manipulation check.
+   - **Reproducibility & parser robustness:** All major contrasts replicated out-of-sample from dev within `0.2–3.6 pp`, and **all three Math parsers (`strict`, `structured`, `lenient`) independently reach H₁** on both models.
+2. **Methodological Contributions from Confirmatory Diagnostics:**
+   - **Pre-CoT `Δℓ` dissociation validates D1:** Teacher-forced `Δℓ` at `####` tracked post-CoT solved answers poorly (`52.4%` on `3B`, `56.2%` on `7B` — below majority-class baseline), proving full behavioural generation is essential for multi-step math.
+   - **Free donor primacy justifies order counterbalancing:** In unconstrained conflict replies, whichever source appears first dominates (`text_first` produces `own_source = text` on `100%` of analysed items, tangling order and direction).
+   - **ChartQA-Conflict (Option A — R5 Boundary Finding):** Report ChartQA (`17/92 = 18.48%` on `3B` via `own_absent: 102`; `3/94 = 3.19%` on `7B` via Sentence-1 `gate_answer_leakage: 120`, `gate3_too_many_swaps: 57`; `NOT A READING`) cleanly in Ch. 6 as an empirical scope boundary showing where minimal-edit verdict transplanting breaks on short-answer extraction tasks. Do not run post-hoc ChartQA GPU jobs.
+3. **Strict "Do NOT Say" Guardrails:**
+   - ❌ Do **not** call the prefix-forced estimand *"mediation"* or claim *"natural reasoning mediates the answer"* — state **Controlled Direct Effect (CDE)** on dual-competent items at `k = 1`, greedy decoding.
+   - ❌ Do **not** claim VLMs judge *"reliability"* or generalize to *"natural images"* — Math pairs two valid problems, one shown as rendered text.
+   - ❌ Do **not** claim *"7B is less faithful than 3B"* or *"inverse scaling"* — on the `N = 153` shared items, co-primary contrasts disagree in sign (`−9.5 pp` `flip − own` vs. `+5.6 pp` `para_flip − para`), and `ρ_beh` drops (`1.012 → 0.529`) because `B_beh` rises (`0.506 → 0.824`).
+   - ❌ Do **not** attribute the `7B` `text_first` `flip − own` (`+20.0 pp`) vs. `para_flip − para` (`+51.9 pp`) gap to a single mechanism — order resistance, topic anchoring (`SWAP_SCOPE = "sentence"`), and `F9` justification stripping all contribute.
+
+---
+
 *Keep this reference close when drafting your thesis chapters and creating your final defense slide deck.*

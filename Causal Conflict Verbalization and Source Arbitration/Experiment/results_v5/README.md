@@ -78,7 +78,7 @@ From [analysis_dev/analysis_v5.md](analysis_dev/analysis_v5.md) and [analysis_de
 4. **Pre-registration freeze (`prereg-v5`, 2026-11-20):**
    - Done (2026-11-20): double human coding in [../coding_v5/](../coding_v5/), adjudicated (`adjudication_v5.csv`, `evaluation_v5.json`; prereg §8 as revised, §11).
    - Done (2026-11-20): ChartQA `max_pixels` locked at `200704` in [../../Docs/PREREGISTRATION_VERDICT_TRANSPLANT.md](../../Docs/PREREGISTRATION_VERDICT_TRANSPLANT.md) §3.4.
-   - Done (2026-11-20): merged to `main` and tagged `prereg-v5`. Confirmatory execution (`--phase confirm`, `2026-11-26`–`2026-11-28`) is now complete and stored in [../results_v5_confirm/](../results_v5_confirm/README.md).
+   - Done (2026-11-20): merged to `main` and tagged `prereg-v5`. Confirmatory execution (`--phase confirm`, `2026-11-26`–`2026-11-28`) is complete in [../results_v5_confirm/](../results_v5_confirm/README.md) and passed both independent post-confirmatory audits (`2026-11-29`, [../../Thesis/docs/Archive/confirm_v5/](../../Thesis/docs/Archive/confirm_v5/); empirical/GPU phase locked).
    - Note: `analysis_dev/` was produced before `manipulation_check` switched to the `structured` parser (dev shift ≤ 0.8 pp); it was not re-run.
 
 To regenerate `analysis_dev/` locally (excluding `px501k` to avoid duplicate-item pooling), run from `Experiment/` (in Git Bash, or expand globs explicitly in PowerShell):
